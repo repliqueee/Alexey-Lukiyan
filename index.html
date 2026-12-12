@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alexey Lukiyan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Asap+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -11,13 +14,13 @@
 
     body {
       margin: 0;
-      padding: 28px 32px;
+      padding: 20px;
       background-color: #ffffff;
       color: #000000;
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 15px;
-      line-height: 1.38;
-      -webkit-font-smoothing: auto;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
     a {
@@ -40,8 +43,8 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 48px;
-      max-width: 100%;
+      gap: 20px;
+      width: 100%;
     }
 
     .main-column {
@@ -49,41 +52,59 @@
       width: 100%;
     }
 
-    h2 {
-      font-size: 20px;
-      font-weight: normal;
-      margin: 0 0 6px 0;
-    }
-
     .section {
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
-    .bio-badge {
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Asap Condensed", "Asap", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin: 0 0 5px 0;
+    }
+
+    .bio-state {
       display: inline-block;
       background-color: #99ccff;
-      color: #000000;
-      padding: 1px 6px;
-      margin-bottom: 8px;
+      color: #0000ee;
       text-decoration: underline;
+      padding: 1px 4px;
+      margin-bottom: 5px;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
     p {
-      margin: 0 0 12px 0;
+      margin: 0 0 10px 0;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
-    .longer-toggle {
+    .longer-btn {
       display: inline-block;
       font-style: italic;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .longer-btn.is-hidden {
+      display: none;
     }
 
     .extended-bio {
       display: none;
-      margin-top: 4px;
-      margin-bottom: 14px;
-      padding-left: 12px;
-      border-left: 1px solid #000000;
+      margin-top: 5px;
+      margin-bottom: 10px;
     }
 
     .extended-bio.is-open {
@@ -91,7 +112,7 @@
     }
 
     .photo-block {
-      margin: 6px 0 12px 0;
+      margin: 10px 0 10px 0;
     }
 
     .photo-block img {
@@ -103,63 +124,82 @@
     }
 
     .file-caption {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 12px;
-      color: #555555;
+      margin-top: 10px;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #000000;
     }
 
     ul {
-      margin: 4px 0 0 0;
-      padding-left: 20px;
+      margin: 10px 0 0 0;
+      padding-left: 16px;
     }
 
     li {
       margin-bottom: 2px;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
-    /* Правая колонка с афишей */
+    /* Правая колонка */
     .sidebar {
-      width: 210px;
+      width: 154px;
+      height: 840px;
       flex-shrink: 0;
-      border: 1px solid #4a55a2;
-      padding: 12px 10px;
+      border: 1px solid #0000ee;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .poster-box {
+      width: 150px;
+      height: 269px;
+      border: 1px solid #0000ee;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       text-align: center;
-      min-height: 82vh;
     }
 
-    .sidebar-title {
-      font-size: 17px;
-      font-weight: normal;
-      margin: 0 0 10px 0;
+    .poster-title {
+      font-family: "Asap Condensed", "Asap", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin: 0 0 5px 0;
     }
 
-    .sidebar img {
+    .poster-box img {
       display: block;
-      width: 100%;
-      height: auto;
-      margin-bottom: 10px;
-      border: 1px solid #cccccc;
+      width: 143px;
+      height: 205px;
+      object-fit: cover;
+      margin-bottom: 5px;
+      background-color: #eeeeee;
     }
 
-    .sidebar-note {
-      font-size: 13px;
+    .poster-caption {
       margin: 0;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
-    @media (max-width: 820px) {
-      body {
-        padding: 18px 16px;
-      }
-
+    @media (max-width: 720px) {
       .layout {
         flex-direction: column;
       }
 
       .sidebar {
-        width: 100%;
-        max-width: 300px;
-        min-height: auto;
+        height: auto;
+        min-height: 320px;
       }
     }
   </style>
@@ -167,25 +207,23 @@
 <body>
 
   <div class="layout">
-    <!-- Левая основная колонка -->
     <main class="main-column">
 
       <!-- About -->
       <section class="section" id="about">
         <h2>About</h2>
-        <div class="bio-badge">Biography</div>
+        <div class="bio-state">Biography</div>
 
         <p>
-          <em>Alexey Lukiyan</em> is a designer based in St. Petersburg. Currently, most of his work focuses on fashion and creating collections, while his broader practice encompasses brand identity, visual direction, and editorial design.
+          <em>Alexey Lukiyan</em> is a designer based in Saint Petersburg. Currently, most of his work focuses on fashion and creating collections, while his broader practice encompasses brand identity, visual direction, and editorial design.
         </p>
 
         <p>
           He likes to treat design as a way to look closely at things rather than just decorate them, pulling from subculture, typography, and real-world details to make objects, prints, and digital spaces that feel grounded and alive. Alongside this, he builds digital tools and writes.
         </p>
 
-        <a class="longer-toggle" id="bioToggle" role="button" tabindex="0">longer</a>
+        <a class="longer-btn" id="longerBtn" role="button" tabindex="0">longer</a>
 
-        <!-- Раскрываемая часть биографии -->
         <div class="extended-bio" id="extendedBio">
           <p>
             My main work is in fashion—directing visual worlds and building clothing collections from the ground up. Everything else I make—brand identities, digital tools, and essays—is how I test ideas and keep my eyes sharp. Like garments and the patterns behind them, these directions inform and feed each other.
@@ -195,12 +233,10 @@
           </p>
         </div>
 
-        <!-- Фото и подпись файла в стиле имиджбордов -->
         <div class="photo-block">
-          <!-- Замени src на путь к своему фото, например "assets/portrait.jpg" -->
           <img src="portrait.jpg" alt="Alexey Lukiyan" />
           <div class="file-caption">
-            File: <a href="portrait.jpg" target="_blank">portrait_2026.jpg</a>
+            <a href="portrait.jpg" target="_blank">portrait.jpg</a>
           </div>
         </div>
 
@@ -270,31 +306,32 @@
 
     </main>
 
-    <!-- Правая колонка с афишей -->
+    <!-- Правая колонка -->
     <aside class="sidebar">
-      <h3 class="sidebar-title">Party at Frans!</h3>
-      <!-- Замени src на путь к картинке афиши -->
-      <img src="poster.jpg" alt="Party at Frans poster" />
-      <p class="sidebar-note">
-        More information at <a href="https://instagram.com/frans.restik" target="_blank">@frans.restik</a>
-      </p>
+      <div class="poster-box">
+        <div class="poster-title">Party at Frans!</div>
+        <img src="poster.jpg" alt="Party at Frans poster" />
+        <p class="poster-caption">
+          More information at <a href="https://instagram.com/frans.restik" target="_blank">@frans.restik</a>
+        </p>
+      </div>
     </aside>
   </div>
 
   <script>
-    const bioToggle = document.getElementById('bioToggle');
+    const longerBtn = document.getElementById('longerBtn');
     const extendedBio = document.getElementById('extendedBio');
 
-    function toggleBio() {
-      const isOpen = extendedBio.classList.toggle('is-open');
-      bioToggle.textContent = isOpen ? 'shorter' : 'longer';
+    function revealLongerBio() {
+      extendedBio.classList.add('is-open');
+      longerBtn.classList.add('is-hidden');
     }
 
-    bioToggle.addEventListener('click', toggleBio);
-    bioToggle.addEventListener('keydown', (e) => {
+    longerBtn.addEventListener('click', revealLongerBio);
+    longerBtn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleBio();
+        revealLongerBio();
       }
     });
   </script>
