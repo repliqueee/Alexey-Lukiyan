@@ -72,6 +72,15 @@
       margin: 0 0 5px 0;
     }
 
+    h3 {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 10px 0 10px 0;
+    }
+
     .bio-state {
       display: inline-block;
       background-color: #99ccff;
@@ -93,6 +102,7 @@
       font-size: 14px;
       line-height: 1.2;
       letter-spacing: -0.02em;
+      max-width: 620px;
     }
 
     .bio-copy p:last-of-type {
@@ -135,7 +145,7 @@
       margin: 10px 0 10px 0;
     }
 
-    .main-column img {
+    .bio-photo {
       display: block;
       width: 320px;
       height: 204px;
@@ -143,6 +153,27 @@
       background-color: #eeeeee;
       cursor: pointer;
       user-select: none;
+    }
+
+    /* Картинки проектов и афиш: строго 0° <-> 90° со сдвигом потока текста */
+    .project-entry {
+      margin: 10px 0 15px 0;
+    }
+
+    .project-img-box {
+      position: relative;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .project-img-box img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      background-color: #eeeeee;
+      cursor: pointer;
+      user-select: none;
+      transform-origin: center center;
     }
 
     ul {
@@ -271,7 +302,7 @@
         </div>
 
         <div class="photo-block">
-          <img src="portrait.jpg" alt="Alexey Lukiyan" />
+          <img class="bio-photo" src="portrait.jpg" alt="Alexey Lukiyan" />
         </div>
 
         <ul>
@@ -284,7 +315,24 @@
       <section class="section" id="works">
         <h2>Selected Works</h2>
         <ul>
-          <li><a href="#dec-2026">December 2026</a></li>
+          <li>
+            <a href="#dec-2026">December 2026</a>
+            <div class="project-entry" id="dec-2026">
+              <h3>Frans x Electronica Garden, Daily (December 12, 2026)</h3>
+              <p>
+                The concept grew out of office routine and the absurdity of corporate syncs, carried through to an office dress code for everyone attending.
+              </p>
+              <p>
+                Instead of a conventional club flyer, the poster takes the form and logic of an internal bureaucratic memo awaiting signature. Printed on textured pinkish paper with a circular ink stamp and dry administrative notes, turning a party announcement into an everyday office document that takes itself just seriously enough to be funny.
+              </p>
+              <p>
+                <em>Poster, 420 × 594 mm (A2), digitally printed on uncoated, tinted paper with a weight of 120 gsm. 1 copy.</em>
+              </p>
+              <div class="project-img-box" data-rotate-box>
+                <img src="daily-poster.jpg" alt="Daily poster" />
+              </div>
+            </div>
+          </li>
           <li><a href="#nov-2026">November 2026</a></li>
           <li><a href="#oct-2026">October 2026</a></li>
           <li><a href="#sep-2026">September 2026</a></li>
@@ -369,12 +417,79 @@
       }
     });
 
-    // Поворот фотографий на 90 градусов по клику (кроме правой рамки .sidebar)
-    document.querySelectorAll('.main-column img').forEach((img) => {
+    // 1. Биография: поворот на 90° по кругу на месте без сдвига текста
+    document.querySelectorAll('.bio-photo').forEach((img) => {
       let angle = 0;
       img.addEventListener('click', () => {
         angle = (angle + 90) % 360;
         img.style.transform = `rotate(${angle}deg)`;
+      });
+    });
+
+    // 2. Афиши и проекты: строго 0° <-> 90° и обратно со сдвигом потока текста
+    document.querySelectorAll('[data-rotate-box]').forEach((box) => {
+      const img = box.querySelector('img');
+      if (!img) return;
+
+      let isRotated = false;
+      let baseW = 0;
+      let baseH = 0;
+
+      function measureBase() {
+        img.style.transform = 'none';
+        img.style.position = 'static';
+        img.style.width = '';
+        img.style.height = '';
+        img.style.maxWidth = '100%';
+
+        baseW = img.offsetWidth;
+        baseH = img.offsetHeight;
+        applyRotation();
+      }
+
+      function applyRotation() {
+        if (!baseW || !baseH) return;
+        const maxAvailW = box.parentElement ? box.parentElement.clientWidth : baseW;
+
+        let targetBoxW = isRotated ? baseH : baseW;
+        let targetBoxH = isRotated ? baseW : baseH;
+        let scale = 1;
+
+        if (targetBoxW > maxAvailW && maxAvailW > 0) {
+          scale = maxAvailW / targetBoxW;
+          targetBoxW = maxAvailW;
+          targetBoxH = targetBoxH * scale;
+        }
+
+        box.style.width = `${Math.round(targetBoxW)}px`;
+        box.style.height = `${Math.round(targetBoxH)}px`;
+
+        const renderW = baseW * scale;
+        const renderH = baseH * scale;
+        const offsetX = (targetBoxW - renderW) / 2;
+        const offsetY = (targetBoxH - renderH) / 2;
+
+        img.style.position = 'absolute';
+        img.style.left = `${offsetX}px`;
+        img.style.top = `${offsetY}px`;
+        img.style.width = `${renderW}px`;
+        img.style.height = `${renderH}px`;
+        img.style.maxWidth = 'none';
+        img.style.transform = isRotated ? 'rotate(90deg)' : 'rotate(0deg)';
+      }
+
+      if (img.complete && img.naturalWidth) {
+        measureBase();
+      } else {
+        img.addEventListener('load', measureBase);
+      }
+
+      window.addEventListener('resize', applyRotation);
+
+      img.addEventListener('click', () => {
+        if (!baseW || !baseH) measureBase();
+        isRotated = !isRotated;
+        applyRotation();
       });
     });
   </script>
