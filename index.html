@@ -76,7 +76,7 @@
       margin: 0 0 5px 0;
     }
 
-    /* 10px от кнопки раздела до заголовка проекта, 5px от заголовка до описания */
+    /* 10px от кнопки раздела до заголовка проекта/поста, 5px от заголовка до описания */
     h3 {
       margin: 10px 0 5px 0;
     }
@@ -178,11 +178,13 @@
       user-select: none;
     }
 
-    .project-entry {
-      margin: 0;
+    .project-entry,
+    .writing-entry {
+      margin: 0 0 20px 0;
     }
 
-    .project-entry p:last-of-type {
+    .project-entry p:last-of-type,
+    .writing-entry p:last-of-type {
       margin-bottom: 0;
     }
 
@@ -380,14 +382,53 @@
       <section class="section" id="writings">
         <h2>Writings</h2>
         <ul>
-          <li><a href="#all-posts">All posts</a></li>
-          <li><a href="#inspiration">Where to find inspiration, May 2, 2026</a></li>
-          <li><a href="#ymo">YMO, April 26, 2026</a></li>
-          <li><a href="#design-game">Design as a Game, April 10, 2026</a></li>
-          <li><a href="#weissensee">Weißensee Product Design Department</a></li>
-          <li><a href="#pasha">Pasha Varnavsky, February 10, 2026</a></li>
-          <li><a href="#kevin">Kevin Abstract, January 30, 2026</a></li>
-          <li><a href="#fred">Fred Again, January 10, 2026</a></li>
+          <li><a class="tab-trigger" data-exclusive-tab="allPostsPanel" role="button" tabindex="0">All posts</a><div class="tab-panel" id="allPostsPanel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="inspirationPanel" role="button" tabindex="0">Where to find inspiration, May 2, 2026</a><div class="tab-panel" id="inspirationPanel"></div></li>
+          <li>
+            <a class="tab-trigger" data-exclusive-tab="ymoPanel" role="button" tabindex="0">YMO, April 26, 2026</a>
+            <div class="tab-panel" id="ymoPanel">
+              <div class="writing-entry" id="ymo-post">
+                <h3>Про любовь к Yellow Magic Orchestra</h3>
+                <p>
+                  <a href="https://open.spotify.com/artist/2JIf5JxI3ypOSfrfNIIMQE?si=1XgVioWITCmdc5Iq3HHaBg" target="_blank">YMO</a> — три японских гения, которые в 1978 году решили, что им скучно играть обычный рок, и создали «желтую магию».
+                  Очень нравится их альбом <a href="https://open.spotify.com/album/4Qpbz7YM5hszR1m2dKzo0C?si=n5OsZkY7RdOQ8MNiU52hUA" target="_blank">«X∞Multiplies»</a>.
+                </p>
+                <p>
+                  «X∞Multiplies» — это смесь синти-попа с нью-вейвом и электронным фанком. Альбом сам по себе состоит из треков и отдельных комедийных скетчей «Snakeman Show» Моити Кувахары.
+                </p>
+                <p>
+                  Ребята первыми стали использовать уже всем привычную драм-машину TR-808. Они не строили из себя «серьезных», а самоиронизировали над западными стереотипами об Азии и вставляли это в свои треки и вставки шоу. В пример можно точно привести их трек <a href="https://youtu.be/ZgufrHPagrA?si=iOnae5g4k0mSzVeA" target="_blank">«TIGHTEN UP (JAPANESE GENTLEMEN STAND UP PLEASE)»</a>, где они сделали самопародию высочайшего уровня, высмеивающую западный стереотип о японцах как о скованных, строгих бизнесменах.
+                  Кстати, этот трек — кавер на фанк-хит 1968 года группы Archie Bell &amp; the Drells (просто фан-факт).
+                </p>
+                <p>
+                  Пройдемся по трекам дальше.
+                </p>
+                <p>
+                  «Nice Age» — агрессивные синтезаторы в духе нью-вейва, вставки в стиле spoken-word, которые написала Мика Фукуи (она же и женский голос в треке), и секретная отсылка для Пола Маккартни (Coming up like a flower... 22), которая была произнесена в середине трека. <a href="https://www.beatles.ru/books/paper.asp?id=284" target="_blank">(В январе 1980 года Маккартни прилетел в Японию на гастроли, но был арестован в аэропорту за провоз марихуаны и брошен в тюрьму. Его тюремный номер был 22).</a>
+                </p>
+                <p>
+                  «The End of Asia» — ремейк трека, который Рюити Сакамото изначально написал для своего дебютного альбома «Thousand Knives» (1978). Мелодия, построенная на пентатонике, и исполнение поверх синтезаторов делают этот альбом немного особенным.
+                </p>
+                <p>
+                  Вообще, этот альбом не был бы таким особенным, если бы не те люди, которые над ним работали. Я удивился, когда узнал, сколько человек над ним вообще работало. Тут и Харуоми Хосоно, Рюити Сакамото, Юкихиро Такахаси — YMO, Хидэки Мацутакэ, Кэндзи Омура, Мика Фукуи, Томоко Нунои, Моити Кувахара, Кацуя Кобаяси, Масато Ибу, Крис Мосделл, Арчи Белл и Билли Батлер, Мицуо Коикэ, Ёсифуми Иио, Кунихико Мураи и Сётаро Дайго, Юкимаса Окумура, Цугуя Иноуэ и Берни Уоррелл.
+                </p>
+                <p>
+                  Очень нравится обложка альбома, сделанная Юкимасой Окумурой, где видно большое помноженное количество картонных участников группы (отсюда и название, кстати) и оооочень стильная типографика.
+                </p>
+                <p>
+                  Поэтому не смог не написать про них
+                </p>
+                <p>
+                  #aml
+                </p>
+              </div>
+            </div>
+          </li>
+          <li><a class="tab-trigger" data-exclusive-tab="designGamePanel" role="button" tabindex="0">Design as a Game, April 10, 2026</a><div class="tab-panel" id="designGamePanel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="weissenseePanel" role="button" tabindex="0">Weißensee Product Design Department</a><div class="tab-panel" id="weissenseePanel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="pashaPanel" role="button" tabindex="0">Pasha Varnavsky, February 10, 2026</a><div class="tab-panel" id="pashaPanel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="kevinPanel" role="button" tabindex="0">Kevin Abstract, January 30, 2026</a><div class="tab-panel" id="kevinPanel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="fredPanel" role="button" tabindex="0">Fred Again, January 10, 2026</a><div class="tab-panel" id="fredPanel"></div></li>
         </ul>
       </section>
 
