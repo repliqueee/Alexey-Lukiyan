@@ -408,7 +408,7 @@
             <a class="tab-trigger" data-exclusive-tab="ymoPanel" role="button" tabindex="0">YMO, April 26, 2026</a>
             <div class="tab-panel" id="ymoPanel">
               <div class="writing-entry" id="ymo-post">
-                <h3>On loving Yellow Magic Orchestra</h3>
+                <h3>On loving Yellow Magic Orchestra (April 26, 2026)</h3>
                 <p>
                   <a href="https://open.spotify.com/artist/2JIf5JxI3ypOSfrfNIIMQE?si=1XgVioWITCmdc5Iq3HHaBg" target="_blank">YMO</a> — three Japanese geniuses who decided in 1978 that playing regular rock was boring, and created "yellow magic."
                   I really love their album <a href="https://open.spotify.com/album/4Qpbz7YM5hszR1m2dKzo0C?si=n5OsZkY7RdOQ8MNiU52hUA" target="_blank"><em>×∞Multiplies</em></a>.
@@ -586,16 +586,16 @@
       Tea
     `;
 
-    const loveListEl = document.getElementById('loveList');
-    if (loveListEl) {
+    const loveInlineEl = document.getElementById('loveInline');
+    if (loveInlineEl) {
       const items = LOVE_RAW
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
 
-      loveListEl.innerHTML = items
-        .map((item) => `<li>I ❤️ ${item}</li>`)
-        .join('');
+      loveInlineEl.textContent = items
+        .map((item) => `I ❤️ ${item}`)
+        .join(', ');
     }
 
     const longerBtn = document.getElementById('longerBtn');
