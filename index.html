@@ -116,6 +116,21 @@
       display: block;
     }
 
+    .love-list {
+      margin: 10px 0 15px 0;
+      padding-left: 0;
+      list-style: none;
+      max-width: 620px;
+    }
+
+    .love-list li {
+      margin-bottom: 2px;
+    }
+
+    .love-list li:last-child {
+      margin-bottom: 0;
+    }
+
     .bio-copy {
       max-width: 620px;
     }
@@ -333,7 +348,12 @@
         </div>
 
         <ul>
-          <li><a href="#love">I ❤️ Love</a></li>
+          <li>
+            <a class="tab-trigger" data-exclusive-tab="lovePanel" role="button" tabindex="0">I ❤️ Love</a>
+            <div class="tab-panel" id="lovePanel">
+              <ul class="love-list" id="loveList"></ul>
+            </div>
+          </li>
           <li><a href="#initiatives">Independent initiatives</a></li>
         </ul>
       </section>
@@ -388,7 +408,7 @@
             <a class="tab-trigger" data-exclusive-tab="ymoPanel" role="button" tabindex="0">YMO, April 26, 2026</a>
             <div class="tab-panel" id="ymoPanel">
               <div class="writing-entry" id="ymo-post">
-                <h3>Yellow Magic Orchestra (April 26, 2026)</h3>
+                <h3>On loving Yellow Magic Orchestra</h3>
                 <p>
                   <a href="https://open.spotify.com/artist/2JIf5JxI3ypOSfrfNIIMQE?si=1XgVioWITCmdc5Iq3HHaBg" target="_blank">YMO</a> — three Japanese geniuses who decided in 1978 that playing regular rock was boring, and created "yellow magic."
                   I really love their album <a href="https://open.spotify.com/album/4Qpbz7YM5hszR1m2dKzo0C?si=n5OsZkY7RdOQ8MNiU52hUA" target="_blank"><em>×∞Multiplies</em></a>.
@@ -414,6 +434,12 @@
                 </p>
                 <p>
                   I really love the album cover made by Yukimasa Okumura, where you can see a big multiplied bunch of cardboard band members (hence the name, by the way) and veeeery stylish typography.
+                </p>
+                <p>
+                  So I couldn't not write about them
+                </p>
+                <p>
+                  #aml
                 </p>
               </div>
             </div>
@@ -463,6 +489,115 @@
   </div>
 
   <script>
+    const LOVE_RAW = `
+      Music,
+      My Friends,
+      My dog,
+      My Job,
+      Computer,
+      Internet,
+      White,
+      Coffee,
+      U,
+      Meme,
+      Westside Gunn,
+      Conductor Williams,
+      Ivan Dorn,
+      Источник,
+      Petar Martic,
+      OZORA,
+      Roy Blair,
+      Afro-harping,
+      Jazz,
+      Late Evening,
+      English,
+      French,
+      Dutch,
+      Romanian,
+      Pasosh,
+      Kevin Abstract,
+      Album “Master Mix: Red Hot + Artur Russell”,
+      Massayoshi Takanaka,
+      Album “Your Day Will Come”,
+      CASIOPEA,
+      Beastie Boys,
+      Liza Gromova,
+      ML Buch,
+      Sacred Holes,
+      Smerz,
+      Ale,
+      Boulevard Depo,
+      The Books,
+      The Wake,
+      Xiu Xiu,
+      Ibrahim Alfa Jnr,
+      Sam Gendel,
+      Internet Girl,
+      Gabby Start,
+      My Bike,
+      Underscores,
+      Gracie Abrams,
+      Charli XCX,
+      Deki Alem,
+      Emily Irving,
+      The Bernhardts,
+      EBONY,
+      Bill Murray,
+      William Defo,
+      A24,
+      La La Land,
+      The Second Act,
+      Joachim Trier,
+      Yorgos Lanthimos,
+      One Battle After Another,
+      Paul Thomas Anderson,
+      Dutch Design,
+      Plakat,
+      Feeling of Natural High,
+      Black Cats,
+      Summer,
+      Yellow,
+      Blush,
+      Ugynue text,
+      Piano,
+      Weird Things in Brussels,
+      Random Photo Dumps,
+      Beer,
+      Cook,
+      Climbing,
+      Tennis,
+      Japan Soda,
+      032c,
+      Ugly Sweater Club,
+      Ushatava,
+      Everything,
+      Sudoku,
+      Chess,
+      Serbia,
+      Paris,
+      Amsterdam,
+      Werkplaats Typografie,
+      Random Dive,
+      Flowers,
+      Incense,
+      Coke Cola,
+      Vision,
+      Reels,
+      Tea
+    `;
+
+    const loveListEl = document.getElementById('loveList');
+    if (loveListEl) {
+      const items = LOVE_RAW
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      loveListEl.innerHTML = items
+        .map((item) => `<li>I ❤️ ${item}</li>`)
+        .join('');
+    }
+
     const longerBtn = document.getElementById('longerBtn');
     const extendedBio = document.getElementById('extendedBio');
 
