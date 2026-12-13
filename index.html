@@ -24,22 +24,34 @@
     }
 
     a,
-    .longer-btn {
+    .longer-btn,
+    .tab-trigger {
       color: #0000ee;
       text-decoration: underline;
       cursor: pointer;
     }
 
     a:visited,
-    .longer-btn:visited {
+    .longer-btn:visited,
+    .tab-trigger:visited {
       color: #551a8b;
     }
 
     a:hover,
-    .longer-btn:hover {
+    .longer-btn:hover,
+    .tab-trigger:hover {
       background-color: #99ccff;
       color: #0000ee;
       text-decoration: underline;
+    }
+
+    /* Активное состояние вкладки (как у Biography) */
+    .tab-trigger.is-active {
+      display: inline-block;
+      background-color: #99ccff;
+      color: #0000ee;
+      text-decoration: underline;
+      padding: 0 3px;
     }
 
     .layout {
@@ -81,16 +93,16 @@
       margin: 10px 0 10px 0;
     }
 
-    .bio-state {
-      display: inline-block;
-      background-color: #99ccff;
-      color: #0000ee;
-      text-decoration: underline;
-      padding: 0 3px;
+    .bio-tab-row {
       margin-bottom: 5px;
-      font-size: 14px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+    }
+
+    .bio-panel {
+      display: none;
+    }
+
+    .bio-panel.is-open {
+      display: block;
     }
 
     .bio-copy {
@@ -155,21 +167,36 @@
       user-select: none;
     }
 
-    /* Картинки проектов и афиш: строго 0° <-> 90° со сдвигом потока текста */
+    /* Панель внутри взаимоисключающей вкладки */
+    .month-panel {
+      display: none;
+      margin: 8px 0 14px 0;
+    }
+
+    .month-panel.is-open {
+      display: block;
+    }
+
     .project-entry {
       margin: 10px 0 15px 0;
     }
 
+    /* Контейнер афиши с фиксированными размерами самой афиши 350x499 */
     .project-img-box {
       position: relative;
+      width: 350px;
+      height: 499px;
       overflow: hidden;
       margin: 10px 0;
     }
 
     .project-img-box img {
-      display: block;
-      max-width: 100%;
-      height: auto;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 350px;
+      height: 499px;
+      object-fit: cover;
       background-color: #eeeeee;
       cursor: pointer;
       user-select: none;
@@ -188,7 +215,7 @@
       letter-spacing: -0.02em;
     }
 
-    /* Правая колонка с афишей (не участвует в повороте фото) */
+    /* Правая колонка с афишей */
     .sidebar {
       width: 214px;
       min-height: 840px;
@@ -257,52 +284,56 @@
       <!-- About -->
       <section class="section" id="about">
         <h2>About</h2>
-        <div class="bio-state">Biography</div>
-
-        <div class="bio-copy">
-          <p>
-            <em>Alexey Lukiyan</em> is a designer based in Saint Petersburg. Currently, most of his work focuses on fashion and creating collections, while his broader practice encompasses brand identity, visual direction, and editorial design.
-          </p>
-
-          <p>
-            He likes to treat design as a way to look closely at things rather than just decorate them, pulling from subculture, typography, and real-world details to make objects, prints, and digital spaces that feel grounded and alive. Alongside this, he builds digital tools and writes.
-          </p>
+        <div class="bio-tab-row">
+          <a class="tab-trigger is-active" id="bioTab" data-exclusive-tab="bioPanel" role="button" tabindex="0">Biography</a>
         </div>
 
-        <a class="longer-btn" id="longerBtn" role="button" tabindex="0">longer</a>
+        <div class="bio-panel is-open" id="bioPanel">
+          <div class="bio-copy">
+            <p>
+              <em>Alexey Lukiyan</em> is a designer based in Saint Petersburg. Currently, most of his work focuses on fashion and creating collections, while his broader practice encompasses brand identity, visual direction, and editorial design.
+            </p>
 
-        <div class="extended-bio" id="extendedBio">
-          <p>
-            I have been drawing since childhood and originally planned to study architecture. That changed when my older brother introduced me to design. Within a year I got a computer and started exploring everything digital, realizing I could still draw and build worlds, just in a new medium. I started out making websites and landing pages, but soon moved into graphic design, posters, branding, and packaging in search of more room to experiment and find my own voice.
-          </p>
+            <p>
+              He likes to treat design as a way to look closely at things rather than just decorate them, pulling from subculture, typography, and real-world details to make objects, prints, and digital spaces that feel grounded and alive. Alongside this, he builds digital tools and writes.
+            </p>
+          </div>
 
-          <p>
-            A turning point was discovering Vanya Regular and joining Shcheloch Studio, where I learned my foundation on serious projects and competitions. Through their internal editorial unit, ShchKRYu (later Shch Grafdiz), I got into design research and writing. From there, I followed my childhood goal of working with artists I actually listened to, spending a year in the music industry before jumping into fashion. This habit of switching vectors whenever things felt too familiar gave me freedom and new connections. That path led to an internship at Madfrenzy, working on collections for Paris Fashion Week 2025, which gave me an immediate entry into fashion at full scale. Today, I work at the intersection of graphic and fashion design, treating design as research rather than mere surface decoration.
-          </p>
+          <a class="longer-btn" id="longerBtn" role="button" tabindex="0">longer</a>
 
-          <p>
-            Right now, assembling clothing collections is the most absorbing process for me. You can take any concept rooted in research, history, or a personal feeling and build it from scratch: how a print sits on fabric, how a garment drapes on a model, what material it uses, even what soundtrack accompanies the release. It works like a huge construction set where I still get to be an architect, except the medium is clothing. Building a collection feels meditative; sometimes I spend six months living inside the mood of a single world, whether melancholic or intricate, just to feel it properly from the inside out.
-          </p>
+          <div class="extended-bio" id="extendedBio">
+            <p>
+              I have been drawing since childhood and originally planned to study architecture. That changed when my older brother introduced me to design. Within a year I got a computer and started exploring everything digital, realizing I could still draw and build worlds, just in a new medium. I started out making websites and landing pages, but soon moved into graphic design, posters, branding, and packaging in search of more room to experiment and find my own voice.
+            </p>
 
-          <p>
-            To me, clothing cannot exist separately from strong brand identity and thoughtful visual communication, so I often take on both to make sure everything lives side by side as one organism. When I take on pure graphic design or identity projects, I approach them the same way: digging into niche references, thinking through every detail, and building cohesive systems from the ground up. I genuinely enjoy thinking through a problem and having the trust to shape a project end to end.
-          </p>
+            <p>
+              A turning point was discovering Vanya Regular and joining Shcheloch Studio, where I learned my foundation on serious projects and competitions. Through their internal editorial unit, ShchKRYu (later Shch Grafdiz), I got into design research and writing. From there, I followed my childhood goal of working with artists I actually listened to, spending a year in the music industry before jumping into fashion. This habit of switching vectors whenever things felt too familiar gave me freedom and new connections. That path led to an internship at Madfrenzy, working on collections for Paris Fashion Week 2025, which gave me an immediate entry into fashion at full scale. Today, I work at the intersection of graphic and fashion design, treating design as research rather than mere surface decoration.
+            </p>
 
-          <p>
-            People are central to how I work. I love collaborating with friends, local creatives, and brands that feel close in spirit. Sometimes an entire collection or visual system grows out of a simple conversation over coffee. The simplest ideas are often the strongest because they are easy to picture and push further, especially when two people understand each other instinctively without over-explaining.
-          </p>
+            <p>
+              Right now, assembling clothing collections is the most absorbing process for me. You can take any concept rooted in research, history, or a personal feeling and build it from scratch: how a print sits on fabric, how a garment drapes on a model, what material it uses, even what soundtrack accompanies the release. It works like a huge construction set where I still get to be an architect, except the medium is clothing. Building a collection feels meditative; sometimes I spend six months living inside the mood of a single world, whether melancholic or intricate, just to feel it properly from the inside out.
+            </p>
 
-          <p>
-            Outside of projects, I love Saint Petersburg, especially Petrogradskaya and the area around Chernyshevskaya, where my walks usually revolve around good food or meeting friends rather than wandering aimlessly. Since getting a bike this September, moving through the city has become a ritual of its own; I can ride for hours just enjoying the pace, noticing shop signs, small street details, and pieces left by local artists that keep the city alive.
-          </p>
+            <p>
+              To me, clothing cannot exist separately from strong brand identity and thoughtful visual communication, so I often take on both to make sure everything lives side by side as one organism. When I take on pure graphic design or identity projects, I approach them the same way: digging into niche references, thinking through every detail, and building cohesive systems from the ground up. I genuinely enjoy thinking through a problem and having the trust to shape a project end to end.
+            </p>
 
-          <p>
-            In my process, I try not to get thrown off by rough, unfinished stages; I push an idea all the way to the end before judging it. I don't believe a designer's website has to be stripped down to a sterile résumé. I want this space to feel like a living digital piece of my life that someone could enter at one in the afternoon and still be exploring at six, while still keeping a clear summary up front for anyone passing through quickly.
-          </p>
-        </div>
+            <p>
+              People are central to how I work. I love collaborating with friends, local creatives, and brands that feel close in spirit. Sometimes an entire collection or visual system grows out of a simple conversation over coffee. The simplest ideas are often the strongest because they are easy to picture and push further, especially when two people understand each other instinctively without over-explaining.
+            </p>
 
-        <div class="photo-block">
-          <img class="bio-photo" src="portrait.jpg" alt="Alexey Lukiyan" />
+            <p>
+              Outside of projects, I love Saint Petersburg, especially Petrogradskaya and the area around Chernyshevskaya, where my walks usually revolve around good food or meeting friends rather than wandering aimlessly. Since getting a bike this September, moving through the city has become a ritual of its own; I can ride for hours just enjoying the pace, noticing shop signs, small street details, and pieces left by local artists that keep the city alive.
+            </p>
+
+            <p>
+              In my process, I try not to get thrown off by rough, unfinished stages; I push an idea all the way to the end before judging it. I don't believe a designer's website has to be stripped down to a sterile résumé. I want this space to feel like a living digital piece of my life that someone could enter at one in the afternoon and still be exploring at six, while still keeping a clear summary up front for anyone passing through quickly.
+            </p>
+          </div>
+
+          <div class="photo-block">
+            <img class="bio-photo" src="portrait.jpg" alt="Alexey Lukiyan" />
+          </div>
         </div>
 
         <ul>
@@ -316,36 +347,38 @@
         <h2>Selected Works</h2>
         <ul>
           <li>
-            <a href="#dec-2026">December 2026</a>
-            <div class="project-entry" id="dec-2026">
-              <h3>Frans x Electronica Garden, Daily (December 12, 2026)</h3>
-              <p>
-                The concept grew out of office routine and the absurdity of corporate syncs, carried through to an office dress code for everyone attending.
-              </p>
-              <p>
-                Instead of a conventional club flyer, the poster takes the form and logic of an internal bureaucratic memo awaiting signature. Printed on textured pinkish paper with a circular ink stamp and dry administrative notes, turning a party announcement into an everyday office document that takes itself just seriously enough to be funny.
-              </p>
-              <p>
-                <em>Poster, 420 × 594 mm (A2), digitally printed on uncoated, tinted paper with a weight of 120 gsm. 1 copy.</em>
-              </p>
-              <div class="project-img-box" data-rotate-box>
-                <img src="daily-poster.jpg" alt="Daily poster" />
+            <a class="tab-trigger" data-exclusive-tab="dec2026Panel" role="button" tabindex="0">December 2026</a>
+            <div class="month-panel" id="dec2026Panel">
+              <div class="project-entry" id="dec-2026">
+                <h3>Frans x Electronica Garden, Daily (December 12, 2026)</h3>
+                <p>
+                  The concept grew out of office routine and the absurdity of corporate syncs, carried through to an office dress code for everyone attending.
+                </p>
+                <p>
+                  Instead of a conventional club flyer, the poster takes the form and logic of an internal bureaucratic memo awaiting signature. Printed on textured pinkish paper with a circular ink stamp and dry administrative notes, turning a party announcement into an everyday office document that takes itself just seriously enough to be funny.
+                </p>
+                <p>
+                  <em>Poster, 420 × 594 mm (A2), digitally printed on uncoated, tinted paper with a weight of 120 gsm. 1 copy.</em>
+                </p>
+                <div class="project-img-box" data-poster-rotate>
+                  <img src="daily-poster.jpg" alt="Daily poster" />
+                </div>
               </div>
             </div>
           </li>
-          <li><a href="#nov-2026">November 2026</a></li>
-          <li><a href="#oct-2026">October 2026</a></li>
-          <li><a href="#sep-2026">September 2026</a></li>
-          <li><a href="#aug-2026">August 2026</a></li>
-          <li><a href="#jul-2026">July 2026</a></li>
-          <li><a href="#jun-2026">June 2026</a></li>
-          <li><a href="#apr-2026">April 2026</a></li>
-          <li><a href="#mar-2026">March 2026</a></li>
-          <li><a href="#jan-2026">January 2026</a></li>
-          <li><a href="#jun-2025">June 2025</a></li>
-          <li><a href="#apr-2025">April 2025</a></li>
-          <li><a href="#feb-2025">February 2025</a></li>
-          <li><a href="#sep-2024">September 2024</a></li>
+          <li><a class="tab-trigger" data-exclusive-tab="nov2026Panel" role="button" tabindex="0">November 2026</a><div class="month-panel" id="nov2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="oct2026Panel" role="button" tabindex="0">October 2026</a><div class="month-panel" id="oct2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="sep2026Panel" role="button" tabindex="0">September 2026</a><div class="month-panel" id="sep2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="aug2026Panel" role="button" tabindex="0">August 2026</a><div class="month-panel" id="aug2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jul2026Panel" role="button" tabindex="0">July 2026</a><div class="month-panel" id="jul2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jun2026Panel" role="button" tabindex="0">June 2026</a><div class="month-panel" id="jun2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="apr2026Panel" role="button" tabindex="0">April 2026</a><div class="month-panel" id="apr2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="mar2026Panel" role="button" tabindex="0">March 2026</a><div class="month-panel" id="mar2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jan2026Panel" role="button" tabindex="0">January 2026</a><div class="month-panel" id="jan2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jun2025Panel" role="button" tabindex="0">June 2025</a><div class="month-panel" id="jun2025Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="apr2025Panel" role="button" tabindex="0">April 2025</a><div class="month-panel" id="apr2025Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="feb2025Panel" role="button" tabindex="0">February 2025</a><div class="month-panel" id="feb2025Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="sep2024Panel" role="button" tabindex="0">September 2024</a><div class="month-panel" id="sep2024Panel"></div></li>
         </ul>
       </section>
 
@@ -417,6 +450,37 @@
       }
     });
 
+    // Взаимоисключающие вкладки: открыта либо Biography, либо выбранная вкладка
+    const exclusiveTriggers = document.querySelectorAll('[data-exclusive-tab]');
+
+    function openExclusiveTab(targetTrigger) {
+      const targetPanelId = targetTrigger.getAttribute('data-exclusive-tab');
+      const targetPanel = document.getElementById(targetPanelId);
+      const isAlreadyOpen = targetTrigger.classList.contains('is-active');
+
+      exclusiveTriggers.forEach((btn) => {
+        const panelId = btn.getAttribute('data-exclusive-tab');
+        const panel = document.getElementById(panelId);
+        btn.classList.remove('is-active');
+        if (panel) panel.classList.remove('is-open');
+      });
+
+      if (!isAlreadyOpen && targetPanel) {
+        targetTrigger.classList.add('is-active');
+        targetPanel.classList.add('is-open');
+      }
+    }
+
+    exclusiveTriggers.forEach((btn) => {
+      btn.addEventListener('click', () => openExclusiveTab(btn));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openExclusiveTab(btn);
+        }
+      });
+    });
+
     // 1. Биография: поворот на 90° по кругу на месте без сдвига текста
     document.querySelectorAll('.bio-photo').forEach((img) => {
       let angle = 0;
@@ -426,70 +490,47 @@
       });
     });
 
-    // 2. Афиши и проекты: строго 0° <-> 90° и обратно со сдвигом потока текста
-    document.querySelectorAll('[data-rotate-box]').forEach((box) => {
+    // 2. Афиши: строго 350x499, поворот 0° <-> 90° и обратно со сдвигом потока текста
+    const POSTER_W = 350;
+    const POSTER_H = 499;
+
+    document.querySelectorAll('[data-poster-rotate]').forEach((box) => {
       const img = box.querySelector('img');
       if (!img) return;
 
       let isRotated = false;
-      let baseW = 0;
-      let baseH = 0;
 
-      function measureBase() {
-        img.style.transform = 'none';
-        img.style.position = 'static';
-        img.style.width = '';
-        img.style.height = '';
-        img.style.maxWidth = '100%';
-
-        baseW = img.offsetWidth;
-        baseH = img.offsetHeight;
-        applyRotation();
-      }
-
-      function applyRotation() {
-        if (!baseW || !baseH) return;
-        const maxAvailW = box.parentElement ? box.parentElement.clientWidth : baseW;
-
-        let targetBoxW = isRotated ? baseH : baseW;
-        let targetBoxH = isRotated ? baseW : baseH;
+      function updatePosterLayout() {
+        const maxAvailW = box.parentElement ? box.parentElement.clientWidth : POSTER_W;
+        let boxW = isRotated ? POSTER_H : POSTER_W;
+        let boxH = isRotated ? POSTER_W : POSTER_H;
         let scale = 1;
 
-        if (targetBoxW > maxAvailW && maxAvailW > 0) {
-          scale = maxAvailW / targetBoxW;
-          targetBoxW = maxAvailW;
-          targetBoxH = targetBoxH * scale;
+        if (boxW > maxAvailW && maxAvailW > 0) {
+          scale = maxAvailW / boxW;
+          boxW = maxAvailW;
+          boxH = boxH * scale;
         }
 
-        box.style.width = `${Math.round(targetBoxW)}px`;
-        box.style.height = `${Math.round(targetBoxH)}px`;
+        box.style.width = `${Math.round(boxW)}px`;
+        box.style.height = `${Math.round(boxH)}px`;
 
-        const renderW = baseW * scale;
-        const renderH = baseH * scale;
-        const offsetX = (targetBoxW - renderW) / 2;
-        const offsetY = (targetBoxH - renderH) / 2;
+        const drawW = POSTER_W * scale;
+        const drawH = POSTER_H * scale;
 
-        img.style.position = 'absolute';
-        img.style.left = `${offsetX}px`;
-        img.style.top = `${offsetY}px`;
-        img.style.width = `${renderW}px`;
-        img.style.height = `${renderH}px`;
-        img.style.maxWidth = 'none';
+        img.style.width = `${drawW}px`;
+        img.style.height = `${drawH}px`;
+        img.style.left = `${(boxW - drawW) / 2}px`;
+        img.style.top = `${(boxH - drawH) / 2}px`;
         img.style.transform = isRotated ? 'rotate(90deg)' : 'rotate(0deg)';
       }
 
-      if (img.complete && img.naturalWidth) {
-        measureBase();
-      } else {
-        img.addEventListener('load', measureBase);
-      }
-
-      window.addEventListener('resize', applyRotation);
+      updatePosterLayout();
+      window.addEventListener('resize', updatePosterLayout);
 
       img.addEventListener('click', () => {
-        if (!baseW || !baseH) measureBase();
         isRotated = !isRotated;
-        applyRotation();
+        updatePosterLayout();
       });
     });
   </script>
