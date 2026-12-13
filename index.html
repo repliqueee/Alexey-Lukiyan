@@ -116,19 +116,12 @@
       display: block;
     }
 
-    .love-list {
+    .love-inline {
       margin: 10px 0 15px 0;
-      padding-left: 0;
-      list-style: none;
       max-width: 620px;
-    }
-
-    .love-list li {
-      margin-bottom: 2px;
-    }
-
-    .love-list li:last-child {
-      margin-bottom: 0;
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
     .bio-copy {
@@ -351,7 +344,7 @@
           <li>
             <a class="tab-trigger" data-exclusive-tab="lovePanel" role="button" tabindex="0">I ❤️ Love</a>
             <div class="tab-panel" id="lovePanel">
-              <ul class="love-list" id="loveList"></ul>
+              <div class="love-inline" id="loveInline"></div>
             </div>
           </li>
           <li><a href="#initiatives">Independent initiatives</a></li>
