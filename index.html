@@ -45,15 +45,6 @@
       text-decoration: underline;
     }
 
-    /* Активное состояние вкладки (как у Biography) */
-    .tab-trigger.is-active {
-      display: inline-block;
-      background-color: #99ccff;
-      color: #0000ee;
-      text-decoration: underline;
-      padding: 0 3px;
-    }
-
     .layout {
       display: flex;
       justify-content: space-between;
@@ -93,15 +84,38 @@
       margin: 10px 0 10px 0;
     }
 
-    .bio-tab-row {
-      margin-bottom: 5px;
+    ul {
+      margin: 0;
+      padding-left: 18px;
     }
 
-    .bio-panel {
+    li {
+      margin-bottom: 2px;
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    /* Активный пункт списка: без точки и с выравниванием по левому краю (20px от края окна) */
+    li.is-active-item {
+      list-style: none;
+      margin-left: -18px;
+    }
+
+    .tab-trigger.is-active {
+      display: inline-block;
+      background-color: #99ccff;
+      color: #0000ee;
+      text-decoration: underline;
+      padding: 0 2px;
+    }
+
+    /* Контент активной вкладки выровнен по левому краю начала названия вкладки */
+    .tab-panel {
       display: none;
     }
 
-    .bio-panel.is-open {
+    .tab-panel.is-open {
       display: block;
     }
 
@@ -167,16 +181,6 @@
       user-select: none;
     }
 
-    /* Панель внутри взаимоисключающей вкладки */
-    .month-panel {
-      display: none;
-      margin: 8px 0 14px 0;
-    }
-
-    .month-panel.is-open {
-      display: block;
-    }
-
     .project-entry {
       margin: 10px 0 15px 0;
     }
@@ -201,18 +205,6 @@
       cursor: pointer;
       user-select: none;
       transform-origin: center center;
-    }
-
-    ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    li {
-      margin-bottom: 2px;
-      font-size: 14px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
     }
 
     /* Правая колонка с афишей */
@@ -284,59 +276,57 @@
       <!-- About -->
       <section class="section" id="about">
         <h2>About</h2>
-        <div class="bio-tab-row">
-          <a class="tab-trigger is-active" id="bioTab" data-exclusive-tab="bioPanel" role="button" tabindex="0">Biography</a>
-        </div>
-
-        <div class="bio-panel is-open" id="bioPanel">
-          <div class="bio-copy">
-            <p>
-              <em>Alexey Lukiyan</em> is a designer based in Saint Petersburg. Currently, most of his work focuses on fashion and creating collections, while his broader practice encompasses brand identity, visual direction, and editorial design.
-            </p>
-
-            <p>
-              He likes to treat design as a way to look closely at things rather than just decorate them, pulling from subculture, typography, and real-world details to make objects, prints, and digital spaces that feel grounded and alive. Alongside this, he builds digital tools and writes.
-            </p>
-          </div>
-
-          <a class="longer-btn" id="longerBtn" role="button" tabindex="0">longer</a>
-
-          <div class="extended-bio" id="extendedBio">
-            <p>
-              I have been drawing since childhood and originally planned to study architecture. That changed when my older brother introduced me to design. Within a year I got a computer and started exploring everything digital, realizing I could still draw and build worlds, just in a new medium. I started out making websites and landing pages, but soon moved into graphic design, posters, branding, and packaging in search of more room to experiment and find my own voice.
-            </p>
-
-            <p>
-              A turning point was discovering Vanya Regular and joining Shcheloch Studio, where I learned my foundation on serious projects and competitions. Through their internal editorial unit, ShchKRYu (later Shch Grafdiz), I got into design research and writing. From there, I followed my childhood goal of working with artists I actually listened to, spending a year in the music industry before jumping into fashion. This habit of switching vectors whenever things felt too familiar gave me freedom and new connections. That path led to an internship at Madfrenzy, working on collections for Paris Fashion Week 2025, which gave me an immediate entry into fashion at full scale. Today, I work at the intersection of graphic and fashion design, treating design as research rather than mere surface decoration.
-            </p>
-
-            <p>
-              Right now, assembling clothing collections is the most absorbing process for me. You can take any concept rooted in research, history, or a personal feeling and build it from scratch: how a print sits on fabric, how a garment drapes on a model, what material it uses, even what soundtrack accompanies the release. It works like a huge construction set where I still get to be an architect, except the medium is clothing. Building a collection feels meditative; sometimes I spend six months living inside the mood of a single world, whether melancholic or intricate, just to feel it properly from the inside out.
-            </p>
-
-            <p>
-              To me, clothing cannot exist separately from strong brand identity and thoughtful visual communication, so I often take on both to make sure everything lives side by side as one organism. When I take on pure graphic design or identity projects, I approach them the same way: digging into niche references, thinking through every detail, and building cohesive systems from the ground up. I genuinely enjoy thinking through a problem and having the trust to shape a project end to end.
-            </p>
-
-            <p>
-              People are central to how I work. I love collaborating with friends, local creatives, and brands that feel close in spirit. Sometimes an entire collection or visual system grows out of a simple conversation over coffee. The simplest ideas are often the strongest because they are easy to picture and push further, especially when two people understand each other instinctively without over-explaining.
-            </p>
-
-            <p>
-              Outside of projects, I love Saint Petersburg, especially Petrogradskaya and the area around Chernyshevskaya, where my walks usually revolve around good food or meeting friends rather than wandering aimlessly. Since getting a bike this September, moving through the city has become a ritual of its own; I can ride for hours just enjoying the pace, noticing shop signs, small street details, and pieces left by local artists that keep the city alive.
-            </p>
-
-            <p>
-              In my process, I try not to get thrown off by rough, unfinished stages; I push an idea all the way to the end before judging it. I don't believe a designer's website has to be stripped down to a sterile résumé. I want this space to feel like a living digital piece of my life that someone could enter at one in the afternoon and still be exploring at six, while still keeping a clear summary up front for anyone passing through quickly.
-            </p>
-          </div>
-
-          <div class="photo-block">
-            <img class="bio-photo" src="portrait.jpg" alt="Alexey Lukiyan" />
-          </div>
-        </div>
-
         <ul>
+          <li class="is-active-item">
+            <a class="tab-trigger is-active" id="bioTab" data-exclusive-tab="bioPanel" role="button" tabindex="0">Biography</a>
+            <div class="tab-panel is-open" id="bioPanel">
+              <div class="bio-copy">
+                <p>
+                  <em>Alexey Lukiyan</em> is a designer based in Saint Petersburg. Currently, most of his work focuses on fashion and creating collections, while his broader practice encompasses brand identity, visual direction, and editorial design.
+                </p>
+
+                <p>
+                  He likes to treat design as a way to look closely at things rather than just decorate them, pulling from subculture, typography, and real-world details to make objects, prints, and digital spaces that feel grounded and alive. Alongside this, he builds digital tools and writes.
+                </p>
+              </div>
+
+              <a class="longer-btn" id="longerBtn" role="button" tabindex="0">longer</a>
+
+              <div class="extended-bio" id="extendedBio">
+                <p>
+                  I have been drawing since childhood and originally planned to study architecture. That changed when my older brother introduced me to design. Within a year I got a computer and started exploring everything digital, realizing I could still draw and build worlds, just in a new medium. I started out making websites and landing pages, but soon moved into graphic design, posters, branding, and packaging in search of more room to experiment and find my own voice.
+                </p>
+
+                <p>
+                  A turning point was discovering Vanya Regular and joining Shcheloch Studio, where I learned my foundation on serious projects and competitions. Through their internal editorial unit, ShchKRYu (later Shch Grafdiz), I got into design research and writing. From there, I followed my childhood goal of working with artists I actually listened to, spending a year in the music industry before jumping into fashion. This habit of switching vectors whenever things felt too familiar gave me freedom and new connections. That path led to an internship at Madfrenzy, working on collections for Paris Fashion Week 2025, which gave me an immediate entry into fashion at full scale. Today, I work at the intersection of graphic and fashion design, treating design as research rather than mere surface decoration.
+                </p>
+
+                <p>
+                  Right now, assembling clothing collections is the most absorbing process for me. You can take any concept rooted in research, history, or a personal feeling and build it from scratch: how a print sits on fabric, how a garment drapes on a model, what material it uses, even what soundtrack accompanies the release. It works like a huge construction set where I still get to be an architect, except the medium is clothing. Building a collection feels meditative; sometimes I spend six months living inside the mood of a single world, whether melancholic or intricate, just to feel it properly from the inside out.
+                </p>
+
+                <p>
+                  To me, clothing cannot exist separately from strong brand identity and thoughtful visual communication, so I often take on both to make sure everything lives side by side as one organism. When I take on pure graphic design or identity projects, I approach them the same way: digging into niche references, thinking through every detail, and building cohesive systems from the ground up. I genuinely enjoy thinking through a problem and having the trust to shape a project end to end.
+                </p>
+
+                <p>
+                  People are central to how I work. I love collaborating with friends, local creatives, and brands that feel close in spirit. Sometimes an entire collection or visual system grows out of a simple conversation over coffee. The simplest ideas are often the strongest because they are easy to picture and push further, especially when two people understand each other instinctively without over-explaining.
+                </p>
+
+                <p>
+                  Outside of projects, I love Saint Petersburg, especially Petrogradskaya and the area around Chernyshevskaya, where my walks usually revolve around good food or meeting friends rather than wandering aimlessly. Since getting a bike this September, moving through the city has become a ritual of its own; I can ride for hours just enjoying the pace, noticing shop signs, small street details, and pieces left by local artists that keep the city alive.
+                </p>
+
+                <p>
+                  In my process, I try not to get thrown off by rough, unfinished stages; I push an idea all the way to the end before judging it. I don't believe a designer's website has to be stripped down to a sterile résumé. I want this space to feel like a living digital piece of my life that someone could enter at one in the afternoon and still be exploring at six, while still keeping a clear summary up front for anyone passing through quickly.
+                </p>
+              </div>
+
+              <div class="photo-block">
+                <img class="bio-photo" src="portrait.jpg" alt="Alexey Lukiyan" />
+              </div>
+            </div>
+          </li>
           <li><a href="#love">I ❤️ Love</a></li>
           <li><a href="#initiatives">Independent initiatives</a></li>
         </ul>
@@ -348,7 +338,7 @@
         <ul>
           <li>
             <a class="tab-trigger" data-exclusive-tab="dec2026Panel" role="button" tabindex="0">December 2026</a>
-            <div class="month-panel" id="dec2026Panel">
+            <div class="tab-panel" id="dec2026Panel">
               <div class="project-entry" id="dec-2026">
                 <h3>Frans x Electronica Garden, Daily (December 12, 2026)</h3>
                 <p>
@@ -366,19 +356,19 @@
               </div>
             </div>
           </li>
-          <li><a class="tab-trigger" data-exclusive-tab="nov2026Panel" role="button" tabindex="0">November 2026</a><div class="month-panel" id="nov2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="oct2026Panel" role="button" tabindex="0">October 2026</a><div class="month-panel" id="oct2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="sep2026Panel" role="button" tabindex="0">September 2026</a><div class="month-panel" id="sep2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="aug2026Panel" role="button" tabindex="0">August 2026</a><div class="month-panel" id="aug2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="jul2026Panel" role="button" tabindex="0">July 2026</a><div class="month-panel" id="jul2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="jun2026Panel" role="button" tabindex="0">June 2026</a><div class="month-panel" id="jun2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="apr2026Panel" role="button" tabindex="0">April 2026</a><div class="month-panel" id="apr2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="mar2026Panel" role="button" tabindex="0">March 2026</a><div class="month-panel" id="mar2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="jan2026Panel" role="button" tabindex="0">January 2026</a><div class="month-panel" id="jan2026Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="jun2025Panel" role="button" tabindex="0">June 2025</a><div class="month-panel" id="jun2025Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="apr2025Panel" role="button" tabindex="0">April 2025</a><div class="month-panel" id="apr2025Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="feb2025Panel" role="button" tabindex="0">February 2025</a><div class="month-panel" id="feb2025Panel"></div></li>
-          <li><a class="tab-trigger" data-exclusive-tab="sep2024Panel" role="button" tabindex="0">September 2024</a><div class="month-panel" id="sep2024Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="nov2026Panel" role="button" tabindex="0">November 2026</a><div class="tab-panel" id="nov2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="oct2026Panel" role="button" tabindex="0">October 2026</a><div class="tab-panel" id="oct2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="sep2026Panel" role="button" tabindex="0">September 2026</a><div class="tab-panel" id="sep2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="aug2026Panel" role="button" tabindex="0">August 2026</a><div class="tab-panel" id="aug2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jul2026Panel" role="button" tabindex="0">July 2026</a><div class="tab-panel" id="jul2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jun2026Panel" role="button" tabindex="0">June 2026</a><div class="tab-panel" id="jun2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="apr2026Panel" role="button" tabindex="0">April 2026</a><div class="tab-panel" id="apr2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="mar2026Panel" role="button" tabindex="0">March 2026</a><div class="tab-panel" id="mar2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jan2026Panel" role="button" tabindex="0">January 2026</a><div class="tab-panel" id="jan2026Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="jun2025Panel" role="button" tabindex="0">June 2025</a><div class="tab-panel" id="jun2025Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="apr2025Panel" role="button" tabindex="0">April 2025</a><div class="tab-panel" id="apr2025Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="feb2025Panel" role="button" tabindex="0">February 2025</a><div class="tab-panel" id="feb2025Panel"></div></li>
+          <li><a class="tab-trigger" data-exclusive-tab="sep2024Panel" role="button" tabindex="0">September 2024</a><div class="tab-panel" id="sep2024Panel"></div></li>
         </ul>
       </section>
 
@@ -461,12 +451,16 @@
       exclusiveTriggers.forEach((btn) => {
         const panelId = btn.getAttribute('data-exclusive-tab');
         const panel = document.getElementById(panelId);
+        const parentLi = btn.closest('li');
         btn.classList.remove('is-active');
+        if (parentLi) parentLi.classList.remove('is-active-item');
         if (panel) panel.classList.remove('is-open');
       });
 
       if (!isAlreadyOpen && targetPanel) {
+        const targetLi = targetTrigger.closest('li');
         targetTrigger.classList.add('is-active');
+        if (targetLi) targetLi.classList.add('is-active-item');
         targetPanel.classList.add('is-open');
       }
     }
