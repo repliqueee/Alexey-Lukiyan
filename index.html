@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alexey Lukiyan</title>
   <style>
+    /* Раскомментируй, когда закинешь файл шрифта в папку fonts/ */
     /*
     @font-face {
       font-family: 'ABC Areal';
@@ -18,11 +19,10 @@
     :root {
       --bg-color: #FFFFFF;
       --surface-color: #ECECEC;
-      --border-color: #BDBDBD;
+      --border-color: #A8A8A8;
       --text-color: #000000;
       --muted-color: #8E8E8E;
       --padding: 20px;
-      --gap-text: 10px;
       --font-main: 'ABC Areal', 'Helvetica Neue', Arial, sans-serif;
     }
 
@@ -43,80 +43,104 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Общие правила для ссылок и подчёркиваний */
     a {
       color: inherit;
       text-decoration: none;
     }
 
-    a:hover {
-      opacity: 0.65;
+    /* Толщина 5.5%, отступ 5.5%, skip-ink on */
+    .underline-style,
+    .nav-link.is-active,
+    .work-title {
+      text-decoration-line: underline;
+      text-decoration-thickness: 0.055em;
+      text-underline-offset: 0.055em;
+      text-decoration-skip-ink: auto;
     }
 
     /* --- Header --- */
-    .header {
-      margin-bottom: 24px;
-    }
-
     .header-top {
       display: flex;
       align-items: center;
-      gap: 36px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
-    .brand-pill {
+    .nav-index {
+      margin-right: 45px;
+    }
+
+    .brand-btn {
+      width: 110px;
+      height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 16px;
       border: 1px solid var(--text-color);
       border-radius: 999px;
-      line-height: 1.2;
-      white-space: nowrap;
+      margin-right: 45px;
+      flex-shrink: 0;
     }
 
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 24px;
+    .brand-btn img,
+    .brand-btn svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
+    .nav-writings {
+      margin-right: 30px;
+    }
+
+    .nav-tools {
+      margin-right: 196px;
+    }
+
+    /* --- Filter & Search --- */
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 32px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
-    .control-item {
+    .control-group {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
+    .control-group--filter {
+      margin-right: 40px;
+    }
+
     .filter-select {
+      width: 152px;
+      height: 20px;
+      background-color: var(--surface-color);
+      border: 0.8px solid var(--border-color);
+      border-radius: 0;
       font-family: inherit;
-      font-size: inherit;
+      font-size: 12px;
       color: var(--text-color);
-      background-color: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-radius: 2px;
-      padding: 3px 24px 3px 8px;
-      min-width: 112px;
+      padding: 0 6px;
       outline: none;
       cursor: pointer;
     }
 
     .search-input {
+      width: 152px;
+      height: 20px;
+      background-color: transparent;
+      border: 0.8px solid var(--border-color);
+      border-radius: 0;
       font-family: inherit;
-      font-size: inherit;
+      font-size: 12px;
       color: var(--text-color);
-      background-color: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-radius: 2px;
-      padding: 3px 8px;
-      width: 118px;
+      padding: 0 6px;
       outline: none;
     }
 
@@ -127,89 +151,122 @@
     /* --- Grid --- */
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 20px;
-      row-gap: 36px;
+      grid-template-columns: repeat(2, 559px);
+      gap: 20px;
     }
 
     .work-card {
       display: flex;
       flex-direction: column;
+      width: 559px;
     }
 
     .work-media {
-      width: 100%;
-      aspect-ratio: 16 / 10;
+      width: 559px;
+      height: 451px;
       background-color: var(--surface-color);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 16px;
     }
 
     .work-media img {
+      max-width: 100%;
       max-height: 100%;
       width: auto;
-      max-width: 100%;
+      height: auto;
       object-fit: contain;
       display: block;
     }
 
     .work-meta {
-      margin-top: var(--gap-text);
-      max-width: 440px;
+      margin-top: 10px;
     }
 
     .work-title {
       display: inline-block;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      margin-bottom: var(--gap-text);
+      margin-bottom: 10px;
       font-size: 12px;
       font-weight: 400;
     }
 
     .work-desc {
-      color: var(--text-color);
       font-size: 12px;
       line-height: 1.35;
+      color: var(--text-color);
+      max-width: 559px;
     }
 
-    @media (max-width: 768px) {
-      .header-top {
-        gap: 16px;
+    /* Адаптив, если экран меньше чем две колонки по 559px */
+    @media (max-width: 1180px) {
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .work-card,
+      .work-media {
+        width: 100%;
+      }
+
+      .work-media {
+        height: auto;
+        aspect-ratio: 559 / 451;
+      }
+
+      .nav-tools {
+        margin-right: 45px;
+      }
+    }
+
+    @media (max-width: 720px) {
       .works-grid {
         grid-template-columns: 1fr;
-        row-gap: 28px;
+      }
+
+      .header-top {
+        gap: 12px 20px;
+      }
+
+      .nav-index,
+      .brand-btn,
+      .nav-writings,
+      .nav-tools {
+        margin-right: 0;
+      }
+
+      .control-group--filter {
+        margin-right: 20px;
+        margin-bottom: 10px;
       }
     }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <div class="header-top">
-      <a href="#index">Index</a>
-      <a href="./index.html" class="brand-pill">Alexey Lukiyan</a>
-      <nav class="nav-group">
-        <a href="#writings">Writings</a>
-        <a href="#tools">Tools</a>
-      </nav>
-      <a href="#links" style="margin-left: 48px;">Links</a>
-    </div>
+  <header>
+    <nav class="header-top">
+      <a href="#index" class="nav-link nav-index is-active">Index</a>
+
+      <!-- Когда скинешь SVG, можно заменить текст на: <img src="./assets/logo.svg" alt="Alexey Lukiyan"> -->
+      <a href="./index.html" class="brand-btn" aria-label="Alexey Lukiyan">
+        <span>Alexey Lukiyan</span>
+      </a>
+
+      <a href="#writings" class="nav-link nav-writings">Writings</a>
+      <a href="#tools" class="nav-link nav-tools">Tools</a>
+      <a href="#links" class="nav-link nav-links">Links</a>
+    </nav>
 
     <div class="header-controls">
-      <div class="control-item">
+      <div class="control-group control-group--filter">
         <label for="filterSelect">Filter</label>
         <select id="filterSelect" class="filter-select">
           <option value="all" selected>All works</option>
         </select>
       </div>
 
-      <div class="control-item">
+      <div class="control-group">
         <label for="searchInput">Search</label>
         <input
           type="text"
@@ -223,13 +280,13 @@
   </header>
 
   <main class="works-grid">
-    <!-- Карточка 1 -->
+    <!-- Кейс 1 -->
     <article class="work-card">
-      <a href="#project-1" class="work-media">
-        <img src="./assets/daily-poster.jpg" alt="Frans x Electronica Garden, Daily">
+      <a href="#frans-daily" class="work-media">
+        <img src="./assets/frans-daily.jpg" alt="Frans x Electronica Garden, Daily">
       </a>
       <div class="work-meta">
-        <a href="#project-1" class="work-title">Frans x Electronica Garden, Daily</a>
+        <a href="#frans-daily" class="work-title">Frans x Electronica Garden, Daily</a>
         <p class="work-desc">
           He likes to treat design as a way to look closely at things rather than just decorate them,
           pulling from subculture, typography, and real-world details to make
@@ -238,11 +295,13 @@
       </div>
     </article>
 
-    <!-- Карточка 2 -->
+    <!-- Кейс 2 -->
     <article class="work-card">
-      <a href="#project-2" class="work-media"></a>
+      <a href="#silence-extreme" class="work-media">
+        <!-- <img src="./assets/silence-extreme.jpg" alt="Silence Extreme"> -->
+      </a>
       <div class="work-meta">
-        <a href="#project-2" class="work-title">Silence Extreme</a>
+        <a href="#silence-extreme" class="work-title">Silence Extreme</a>
         <p class="work-desc">
           He likes to treat design as a way to look closely at things rather than just decorate them,
           pulling from subculture, typography, and real-world details to make
@@ -251,12 +310,12 @@
       </div>
     </article>
 
-    <!-- Карточка 3 (заглушка нижнего ряда) -->
+    <!-- Кейс 3 -->
     <article class="work-card">
       <a href="#project-3" class="work-media"></a>
     </article>
 
-    <!-- Карточка 4 (заглушка нижнего ряда) -->
+    <!-- Кейс 4 -->
     <article class="work-card">
       <a href="#project-4" class="work-media"></a>
     </article>
