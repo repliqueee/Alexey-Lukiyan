@@ -43,7 +43,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Общие правила для ссылок и подчёркиваний */
     a {
       color: inherit;
       text-decoration: none;
@@ -77,14 +76,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--text-color);
-      border-radius: 999px;
       margin-right: 45px;
       flex-shrink: 0;
     }
 
-    .brand-btn img,
-    .brand-btn svg {
+    .brand-btn img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -198,7 +194,7 @@
       max-width: 559px;
     }
 
-    /* Адаптив, если экран меньше чем две колонки по 559px */
+    /* Адаптив для экранов уже 1180px */
     @media (max-width: 1180px) {
       .works-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -248,9 +244,8 @@
     <nav class="header-top">
       <a href="#index" class="nav-link nav-index is-active">Index</a>
 
-      <!-- Когда скинешь SVG, можно заменить текст на: <img src="./assets/logo.svg" alt="Alexey Lukiyan"> -->
       <a href="./index.html" class="brand-btn" aria-label="Alexey Lukiyan">
-        <span>Alexey Lukiyan</span>
+        <img src="./assets/logo.svg" alt="Alexey Lukiyan">
       </a>
 
       <a href="#writings" class="nav-link nav-writings">Writings</a>
