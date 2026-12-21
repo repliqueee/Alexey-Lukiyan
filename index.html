@@ -118,7 +118,7 @@
       min-height: 20px;
       background-color: var(--surface-color);
       border: 0.8px solid var(--border-color);
-      border-radius: 0;
+      border-radius: 3px;
       font-family: inherit;
       font-size: 12px;
       line-height: 1.2;
@@ -139,7 +139,7 @@
       min-height: 20px;
       background-color: transparent;
       border: 0.8px solid var(--border-color);
-      border-radius: 0;
+      border-radius: 3px;
       font-family: inherit;
       font-size: 12px;
       line-height: 1.2;
@@ -167,7 +167,7 @@
 
     .work-media {
       width: 559px;
-      height: 451px;
+      height: 375px;
       background-color: var(--surface-color);
       display: flex;
       align-items: center;
@@ -208,13 +208,15 @@
       }
 
       .work-card,
-      .work-media {
+      .work-media,
+      .work-desc {
         width: 100%;
+        max-width: 559px;
       }
 
       .work-media {
         height: auto;
-        aspect-ratio: 559 / 451;
+        aspect-ratio: 559 / 375;
       }
 
       .nav-tools {
