@@ -24,6 +24,7 @@
       --muted-color: #8E8E8E;
       --padding: 20px;
       --font-main: 'ABC Areal', 'Helvetica Neue', Arial, sans-serif;
+      --dropdown-max-height: 132px; /* Фиксированная высота раскрытого списка со скроллом */
     }
 
     * {
@@ -51,7 +52,9 @@
     /* Толщина 5.5%, отступ 5.5%, skip-ink on */
     .underline-style,
     .nav-link.is-active,
-    .work-title {
+    .work-title,
+    .filter-option:hover,
+    .filter-option.is-active {
       text-decoration-line: underline;
       text-decoration-thickness: 0.055em;
       text-underline-offset: 0.055em;
@@ -95,7 +98,7 @@
       margin-right: 196px;
     }
 
-    /* --- Filter & Search --- */
+    /* --- Filter (Custom Jump Dropdown) & Search --- */
     .header-controls {
       display: flex;
       align-items: center;
@@ -113,7 +116,12 @@
       margin-right: 40px;
     }
 
-    .filter-select {
+    .filter-dropdown {
+      position: relative;
+      width: 152px;
+    }
+
+    .filter-trigger {
       width: 152px;
       min-height: 20px;
       background-color: var(--surface-color);
@@ -124,13 +132,68 @@
       line-height: 1.2;
       color: var(--text-color);
       padding: 3px 22px 3px 5px;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath fill='%23000000' d='M0 0l4 5 4-5z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 5px center;
-      background-size: 8px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
       outline: none;
+      text-align: left;
+    }
+
+    .filter-trigger-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .filter-arrow {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 5px;
+      pointer-events: none;
+      transition: transform 0.12s ease;
+    }
+
+    .filter-dropdown.is-open .filter-arrow {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .filter-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      width: 100%;
+      height: var(--dropdown-max-height);
+      max-height: var(--dropdown-max-height);
+      overflow-y: auto;
+      background-color: var(--surface-color);
+      border: 0.8px solid var(--border-color);
+      border-radius: 3px;
+      padding: 3px 0;
+      z-index: 50;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+
+    .filter-dropdown.is-open .filter-menu {
+      display: block;
+    }
+
+    .filter-option {
+      display: block;
+      width: 100%;
+      padding: 3px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
     }
 
@@ -163,6 +226,10 @@
       display: flex;
       flex-direction: column;
       width: 559px;
+    }
+
+    .work-card.is-hidden {
+      display: none;
     }
 
     .work-media {
@@ -200,6 +267,15 @@
       line-height: 1.35;
       color: var(--text-color);
       max-width: 559px;
+    }
+
+    .empty-state {
+      color: var(--muted-color);
+      display: none;
+    }
+
+    .empty-state.is-visible {
+      display: block;
     }
 
     @media (max-width: 1180px) {
@@ -251,7 +327,7 @@
 
   <header>
     <nav class="header-top">
-      <a href="#index" class="nav-link nav-index is-active">Index</a>
+      <a href="./index.html" class="nav-link nav-index is-active">Index</a>
 
       <a href="./index.html" class="brand-btn" aria-label="Alexey Lukiyan">
         <img src="./logo.svg" alt="Alexey Lukiyan">
@@ -264,10 +340,41 @@
 
     <div class="header-controls">
       <div class="control-group control-group--filter">
-        <label for="filterSelect">Filter</label>
-        <select id="filterSelect" class="filter-select">
-          <option value="all" selected>All works</option>
-        </select>
+        <span class="control-label">Filter</span>
+
+        <div class="filter-dropdown" id="filterDropdown">
+          <button
+            type="button"
+            class="filter-trigger"
+            id="filterTrigger"
+            aria-expanded="false"
+            aria-haspopup="listbox"
+          >
+            <span class="filter-trigger-label" id="filterLabel">All works</span>
+            <svg class="filter-arrow" viewBox="0 0 8 5" aria-hidden="true">
+              <path fill="#000000" d="M0 0l4 5 4-5z" />
+            </svg>
+          </button>
+
+          <div class="filter-menu" id="filterMenu" role="listbox">
+            <a href="./index.html" class="filter-option is-active" data-href="">All works</a>
+            <a href="./silence-extreme.html" class="filter-option" data-href="./silence-extreme.html">Silence Extreme</a>
+            <a href="./electronica-garden.html" class="filter-option" data-href="./electronica-garden.html">Electronica Garden</a>
+            <a href="./frans-daily.html" class="filter-option" data-href="./frans-daily.html">Frans</a>
+            <a href="./project-4.html" class="filter-option" data-href="./project-4.html">A C******* H****</a>
+            <a href="./yo-fen-festival.html" class="filter-option" data-href="./yo-fen-festival.html">Yo-fen Festival</a>
+            <a href="./rebuilding-creativity.html" class="filter-option" data-href="./rebuilding-creativity.html">Rebuilding Creativity</a>
+            <a href="./moins-de-douleur.html" class="filter-option" data-href="./moins-de-douleur.html">Moins de Douleur</a>
+            <a href="./nostalgia.html" class="filter-option" data-href="./nostalgia.html">Nostalgia</a>
+            <a href="./wang.html" class="filter-option" data-href="./wang.html">Wang.</a>
+            <a href="./5-2.html" class="filter-option" data-href="./5-2.html">5/2</a>
+            <a href="./classica.html" class="filter-option" data-href="./classica.html">Classica</a>
+            <a href="./osyris-boy.html" class="filter-option" data-href="./osyris-boy.html">Osyris Boy</a>
+            <a href="./emanuel-drugon.html" class="filter-option" data-href="./emanuel-drugon.html">Emanuel Drugon x Jas...</a>
+            <a href="./sholotch-alfa-digital.html" class="filter-option" data-href="./sholotch-alfa-digital.html">Sholotch x Alfa Digital</a>
+            <a href="./menshechem3.html" class="filter-option" data-href="./menshechem3.html">Menshechem3</a>
+          </div>
+        </div>
       </div>
 
       <div class="control-group">
@@ -283,14 +390,14 @@
     </div>
   </header>
 
-  <main class="works-grid">
+  <main class="works-grid" id="worksGrid">
     <!-- Кейс 1 -->
     <article class="work-card">
-      <a href="#frans-daily" class="work-media">
+      <a href="./frans-daily.html" class="work-media">
         <img src="./frans-daily.jpg" alt="Frans x Electronica Garden, Daily">
       </a>
       <div class="work-meta">
-        <a href="#frans-daily" class="work-title">Frans x Electronica Garden, Daily</a>
+        <a href="./frans-daily.html" class="work-title">Frans x Electronica Garden, Daily</a>
         <p class="work-desc">
           He likes to treat design as a way to look closely at things rather than just decorate them,
           pulling from subculture, typography, and real-world details to make
@@ -301,11 +408,11 @@
 
     <!-- Кейс 2 -->
     <article class="work-card">
-      <a href="#silence-extreme" class="work-media">
+      <a href="./silence-extreme.html" class="work-media">
         <!-- <img src="./silence-extreme.jpg" alt="Silence Extreme"> -->
       </a>
       <div class="work-meta">
-        <a href="#silence-extreme" class="work-title">Silence Extreme</a>
+        <a href="./silence-extreme.html" class="work-title">Silence Extreme</a>
         <p class="work-desc">
           He likes to treat design as a way to look closely at things rather than just decorate them,
           pulling from subculture, typography, and real-world details to make
@@ -323,7 +430,84 @@
     <article class="work-card">
       <a href="#project-4" class="work-media"></a>
     </article>
+
+    <p class="empty-state" id="emptyState">No works found.</p>
   </main>
+
+  <script>
+    const filterDropdown = document.getElementById('filterDropdown');
+    const filterTrigger = document.getElementById('filterTrigger');
+    const filterLabel = document.getElementById('filterLabel');
+    const filterOptions = Array.from(document.querySelectorAll('.filter-option'));
+
+    function closeDropdown() {
+      filterDropdown.classList.remove('is-open');
+      filterTrigger.setAttribute('aria-expanded', 'false');
+    }
+
+    filterTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = filterDropdown.classList.toggle('is-open');
+      filterTrigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    filterOptions.forEach((option) => {
+      option.addEventListener('click', (e) => {
+        const href = option.dataset.href;
+        filterOptions.forEach((item) => item.classList.remove('is-active'));
+        option.classList.add('is-active');
+        filterLabel.textContent = option.textContent.trim();
+        closeDropdown();
+
+        if (!href) {
+          e.preventDefault();
+          return;
+        }
+
+        e.preventDefault();
+        window.location.href = href;
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!filterDropdown.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDropdown();
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      closeDropdown();
+      filterOptions.forEach((item, index) => {
+        item.classList.toggle('is-active', index === 0);
+      });
+      filterLabel.textContent = 'All works';
+    });
+
+    // Живой поиск по карточкам на главной
+    const searchInput = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('.work-card'));
+    const emptyState = document.getElementById('emptyState');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        const isVisible = !query || text.includes(query);
+        card.classList.toggle('is-hidden', !isVisible);
+        if (isVisible) visibleCount += 1;
+      });
+
+      emptyState.classList.toggle('is-visible', visibleCount === 0);
+    });
+  </script>
 
 </body>
 </html>
