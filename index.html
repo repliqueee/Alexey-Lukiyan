@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alexey Lukiyan</title>
+  <title>About — Alexey Lukiyan</title>
   <style>
     /* Раскомментируй, когда закинешь ABCAreal-Regular.woff2 в корень ветки main */
     /*
@@ -18,13 +18,9 @@
 
     :root {
       --bg-color: #FFFFFF;
-      --surface-color: #ECECEC;
-      --border-color: #A8A8A8;
       --text-color: #000000;
-      --muted-color: #8E8E8E;
       --padding: 20px;
       --font-main: 'ABC Areal', 'Helvetica Neue', Arial, sans-serif;
-      --dropdown-max-height: 132px;
     }
 
     * {
@@ -38,7 +34,7 @@
       color: var(--text-color);
       font-family: var(--font-main);
       font-size: 12px;
-      line-height: 1.35;
+      line-height: 1.38;
       font-weight: 400;
       padding: var(--padding);
       -webkit-font-smoothing: antialiased;
@@ -49,13 +45,7 @@
       text-decoration: none;
     }
 
-    /* Толщина 5.5%, отступ 5.5%, skip-ink on */
-    .underline-style,
-    .nav-link.is-active,
-    .work-title,
-    .filter-option:hover,
-    .filter-option.is-active,
-    .search-result-item:hover {
+    .underline-link {
       text-decoration-line: underline;
       text-decoration-thickness: 0.055em;
       text-underline-offset: 0.055em;
@@ -66,7 +56,7 @@
     .header-top {
       display: flex;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 44px;
       flex-wrap: wrap;
     }
 
@@ -99,329 +89,93 @@
       margin-right: 196px;
     }
 
-    /* --- Filter & Search --- */
-    .header-controls {
-      display: flex;
-      align-items: center;
+    /* --- Content --- */
+    .about-page {
+      max-width: 560px;
+    }
+
+    .about-heading {
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .about-block p {
+      margin-bottom: 16px;
+    }
+
+    .about-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .read-longer-row {
       margin-bottom: 20px;
-      flex-wrap: wrap;
     }
 
-    .control-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .control-group--filter {
-      margin-right: 40px;
-    }
-
-    .filter-dropdown {
-      position: relative;
-      width: 152px;
-    }
-
-    .filter-trigger {
-      width: 152px;
-      min-height: 20px;
-      background-color: var(--surface-color);
-      border: 0.8px solid var(--border-color);
-      border-radius: 3px;
-      font-family: inherit;
-      font-size: 12px;
-      line-height: 1.2;
-      color: var(--text-color);
-      padding: 3px 22px 3px 5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      outline: none;
-      text-align: left;
-    }
-
-    .filter-trigger-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .filter-arrow {
-      position: absolute;
-      right: 5px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 8px;
-      height: 5px;
-      pointer-events: none;
-      transition: transform 0.12s ease;
-    }
-
-    .filter-dropdown.is-open .filter-arrow {
-      transform: translateY(-50%) rotate(180deg);
-    }
-
-    .filter-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 2px);
-      left: 0;
-      width: 100%;
-      height: var(--dropdown-max-height);
-      max-height: var(--dropdown-max-height);
-      overflow-y: auto;
-      background-color: var(--surface-color);
-      border: 0.8px solid var(--border-color);
-      border-radius: 3px;
-      padding: 3px 0;
-      z-index: 50;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border-color) transparent;
-    }
-
-    .filter-dropdown.is-open .filter-menu {
-      display: block;
-    }
-
-    .filter-option {
-      display: block;
-      width: 100%;
-      padding: 3px 5px;
-      font-family: inherit;
-      font-size: 12px;
-      line-height: 1.2;
-      color: var(--text-color);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-    }
-
-    /* --- Search Box & Popover --- */
-    .search-box {
-      position: relative;
-      width: 152px;
-    }
-
-    .search-field {
-      width: 152px;
-      min-height: 20px;
-      background-color: var(--bg-color);
-      border: 0.8px solid var(--border-color);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      padding: 3px 5px;
-      gap: 4px;
-    }
-
-    .search-input-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12px;
-      line-height: 1.2;
-      color: var(--text-color);
-      padding: 0;
-      caret-color: var(--text-color);
-    }
-
-    .search-input::placeholder {
-      color: var(--muted-color);
-    }
-
-    .search-input.has-value {
-      color: transparent;
-    }
-
-    .search-underline-mirror {
-      display: none;
-      position: absolute;
-      left: 0;
-      top: 0;
-      right: 0;
-      pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: 12px;
-      line-height: 1.2;
-      color: var(--text-color);
-      text-decoration-line: underline;
-      text-decoration-thickness: 0.055em;
-      text-underline-offset: 0.055em;
-      text-decoration-skip-ink: auto;
-    }
-
-    .search-box.has-query .search-underline-mirror {
-      display: block;
-    }
-
-    .search-clear {
-      display: none;
+    .read-longer-btn {
       border: none;
       background: transparent;
-      color: var(--text-color);
+      padding: 0;
       font-family: inherit;
       font-size: 12px;
-      line-height: 1;
-      padding: 0;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .search-box.has-query .search-clear {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-results {
-      display: none;
-      position: absolute;
-      top: calc(100% + 2px);
-      left: 0;
-      width: 100%;
-      max-height: var(--dropdown-max-height);
-      overflow-y: auto;
-      background-color: var(--bg-color);
-      border: 0.8px solid var(--border-color);
-      border-radius: 3px;
-      padding: 3px 0;
-      z-index: 50;
-    }
-
-    .search-box.is-open .search-results {
-      display: block;
-    }
-
-    .search-result-item {
-      display: block;
-      width: 100%;
-      padding: 3px 5px;
-      font-size: 12px;
-      line-height: 1.25;
-      color: var(--muted-color);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-    }
-
-    .search-result-match {
+      line-height: 1.38;
       color: var(--text-color);
+      cursor: pointer;
     }
 
-    .search-empty {
-      padding: 3px 5px;
-      font-size: 12px;
-      line-height: 1.25;
-      color: var(--muted-color);
-    }
-
-    /* --- Grid --- */
-    .works-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 559px);
-      gap: 20px;
-    }
-
-    .work-card {
-      display: flex;
-      flex-direction: column;
-      width: 559px;
-    }
-
-    .work-card.is-hidden {
+    .extra-bio {
       display: none;
+      margin-bottom: 24px;
     }
 
-    .work-media {
-      width: 559px;
-      height: 375px;
-      background-color: var(--surface-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .work-media img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+    .extra-bio.is-open {
       display: block;
     }
 
-    .work-meta {
-      margin-top: 10px;
+    .divider {
+      margin: 28px 0;
+      letter-spacing: 0.15em;
     }
 
-    .work-title {
-      display: inline-block;
-      margin-bottom: 10px;
+    .section-title {
       font-size: 12px;
       font-weight: 400;
+      margin-bottom: 14px;
     }
 
-    .work-desc {
-      font-size: 12px;
-      line-height: 1.35;
-      color: var(--text-color);
-      max-width: 559px;
+    .eg-mark {
+      margin-top: 18px;
+      margin-bottom: 28px;
+      width: 112px;
     }
 
-    .empty-state {
-      color: var(--muted-color);
-      display: none;
-    }
-
-    .empty-state.is-visible {
+    .eg-mark img {
+      width: 100%;
+      height: auto;
       display: block;
     }
 
-    @media (max-width: 1180px) {
-      .works-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .socials-line {
+      margin-top: 28px;
+      margin-bottom: 4px;
+      font-style: italic;
+    }
 
-      .work-card,
-      .work-media,
-      .work-desc {
-        width: 100%;
-        max-width: 559px;
-      }
+    .contact-line {
+      margin-bottom: 0;
+    }
 
-      .work-media {
-        height: auto;
-        aspect-ratio: 559 / 375;
-      }
-
+    @media (max-width: 900px) {
       .nav-tools {
         margin-right: 45px;
       }
     }
 
     @media (max-width: 720px) {
-      .works-grid {
-        grid-template-columns: 1fr;
-      }
-
       .header-top {
         gap: 12px 20px;
+        margin-bottom: 32px;
       }
 
       .nav-index,
@@ -430,11 +184,6 @@
       .nav-tools {
         margin-right: 0;
       }
-
-      .control-group--filter {
-        margin-right: 20px;
-        margin-bottom: 10px;
-      }
     }
   </style>
 </head>
@@ -442,488 +191,160 @@
 
   <header>
     <nav class="header-top">
-      <a href="./index.html" class="nav-link nav-index is-active">Index</a>
+      <a href="./index.html" class="nav-link nav-index">Index</a>
 
-      <a href="./index.html" class="brand-btn" aria-label="Alexey Lukiyan">
-        <img src="./logo.svg" alt="Alexey Lukiyan">
+      <a href="./about.html" class="brand-btn is-active" aria-current="page" aria-label="Alexey Lukiyan">
+        <img src="./logoactive.svg" alt="Alexey Lukiyan">
       </a>
 
-      <a href="#writings" class="nav-link nav-writings">Writings</a>
-      <a href="#tools" class="nav-link nav-tools">Tools</a>
-      <a href="#links" class="nav-link nav-links">Links</a>
+      <a href="./writings.html" class="nav-link nav-writings">Writings</a>
+      <a href="./tools.html" class="nav-link nav-tools">Tools</a>
+      <a href="./links.html" class="nav-link nav-links">Links</a>
     </nav>
-
-    <div class="header-controls">
-      <div class="control-group control-group--filter">
-        <span class="control-label">Filter</span>
-
-        <div class="filter-dropdown" id="filterDropdown">
-          <button
-            type="button"
-            class="filter-trigger"
-            id="filterTrigger"
-            aria-expanded="false"
-            aria-haspopup="listbox"
-          >
-            <span class="filter-trigger-label" id="filterLabel">All works</span>
-            <svg class="filter-arrow" viewBox="0 0 8 5" aria-hidden="true">
-              <path fill="#000000" d="M0 0l4 5 4-5z" />
-            </svg>
-          </button>
-
-          <div class="filter-menu" id="filterMenu" role="listbox">
-            <a href="./index.html" class="filter-option is-active" data-href="">All works</a>
-            <a href="./silence-extreme.html" class="filter-option" data-href="./silence-extreme.html">Silence Extreme</a>
-            <a href="./electronica-garden-no-south-ii.html" class="filter-option" data-href="./electronica-garden-no-south-ii.html">Electronica Garden</a>
-            <a href="./frans-new-year.html" class="filter-option" data-href="./frans-new-year.html">Frans</a>
-            <a href="./a-c-h.html" class="filter-option" data-href="./a-c-h.html">A C******* H****</a>
-            <a href="./yo-fen-festival.html" class="filter-option" data-href="./yo-fen-festival.html">Yo-fen Festival</a>
-            <a href="./rebuilding-creativity.html" class="filter-option" data-href="./rebuilding-creativity.html">Rebuilding Creativity</a>
-            <a href="./moins-de-douleur.html" class="filter-option" data-href="./moins-de-douleur.html">Moins de Douleur</a>
-            <a href="./wang.html" class="filter-option" data-href="./wang.html">Wang.</a>
-            <a href="./5-2.html" class="filter-option" data-href="./5-2.html">5/2</a>
-            <a href="./classica.html" class="filter-option" data-href="./classica.html">Classica</a>
-            <a href="./osyris-boy.html" class="filter-option" data-href="./osyris-boy.html">Osyris Boy</a>
-            <a href="./emanuel-drugon-jason-demaci.html" class="filter-option" data-href="./emanuel-drugon-jason-demaci.html">Emanuel Drugon x Jason Demaci</a>
-            <a href="./sholotch-alfa-digital.html" class="filter-option" data-href="./sholotch-alfa-digital.html">Sholotch x Alfa Digital</a>
-            <a href="./menshechem3.html" class="filter-option" data-href="./menshechem3.html">Menshechem3</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label for="searchInput">Search</label>
-        <div class="search-box" id="searchBox">
-          <div class="search-field">
-            <div class="search-input-wrap">
-              <input
-                type="text"
-                id="searchInput"
-                class="search-input"
-                placeholder="Search works"
-                autocomplete="off"
-              >
-              <span class="search-underline-mirror" id="searchMirror" aria-hidden="true"></span>
-            </div>
-            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
-          </div>
-          <div class="search-results" id="searchResults" role="listbox"></div>
-        </div>
-      </div>
-    </div>
   </header>
 
-  <main class="works-grid" id="worksGrid">
-    <!-- 1 -->
-    <article class="work-card">
-      <a href="./silence-extreme.html" class="work-media">
-        <!-- <img src="./silence-extreme.jpg" alt="Silence Extreme"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./silence-extreme.html" class="work-title">Silence Extreme</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
+  <main class="about-page">
+    <h1 class="about-heading">About</h1>
 
-    <!-- 2 -->
-    <article class="work-card">
-      <a href="./frans-new-year.html" class="work-media">
-        <!-- <img src="./frans-new-year.jpg" alt="Frans x Electronica Garden, New Year, December 26, 2026"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./frans-new-year.html" class="work-title">Frans x Electronica Garden, New Year, December 26, 2026</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
+    <section class="about-block">
+      <p>
+        Alexey Lukiyan is a designer based in Saint Petersburg. Currently, most of his work
+        focuses on fashion and creating collections, while his broader practice
+        encompasses brand identity, visual direction, and editorial design.
+      </p>
 
-    <!-- 3 -->
-    <article class="work-card">
-      <a href="./frans-daily.html" class="work-media">
-        <img src="./frans-daily.jpg" alt="Frans x Electronica Garden, Daily, December 12, 2026">
-      </a>
-      <div class="work-meta">
-        <a href="./frans-daily.html" class="work-title">Frans x Electronica Garden, Daily, December 12, 2026</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
+      <p>
+        He likes to treat design as a way to look closely at things rather than just decorate them,
+        pulling from subculture, typography, and real-world details to make
+        objects, prints, and digital spaces that feel grounded and alive.
+      </p>
 
-    <!-- 4 -->
-    <article class="work-card">
-      <a href="./frans-basement-horrors.html" class="work-media">
-        <!-- <img src="./frans-basement-horrors.jpg" alt="Frans x Electronica Garden, Basement Horrors, October 31, 2026"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./frans-basement-horrors.html" class="work-title">Frans x Electronica Garden, Basement Horrors, October 31, 2026</a>
-        <p class="work-desc">Description coming soon.</p>
+      <div class="read-longer-row">
+        <span>* * * </span>
+        <button type="button" class="read-longer-btn underline-link" id="readLongerBtn" aria-expanded="false">
+          Read longer?
+        </button>
       </div>
-    </article>
 
-    <!-- 5 -->
-    <article class="work-card">
-      <a href="./frans-kinoklub-caprise.html" class="work-media">
-        <!-- <img src="./frans-kinoklub-caprise.jpg" alt="Frans x Kinoklub, Caprise, October 10, 2026"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./frans-kinoklub-caprise.html" class="work-title">Frans x Kinoklub, Caprise, October 10, 2026</a>
-        <p class="work-desc">Description coming soon.</p>
+      <div class="extra-bio" id="extraBio">
+        <p>
+          I have been drawing since childhood and originally planned to study architecture. That changed
+          when my older brother introduced me to design. Within a year I got a computer and started
+          exploring everything digital, realizing I could still draw and build worlds, just in a new
+          medium. I started out making websites and landing pages, but soon moved into graphic design,
+          posters, branding, and packaging in search of more room to experiment and find my own voice.
+        </p>
+
+        <p>
+          A turning point was discovering Vanya Regular and joining Sholotch Studio, where I learned my
+          foundation on serious projects and competitions. Through their internal editorial unit, SHKRYu
+          (later Sh Grafdiz), I got into design research and writing. From there, I followed my
+          childhood goal of working with artists I actually listened to, spending a year in the music
+          industry before jumping into fashion. This habit of switching vectors whenever things felt too
+          familiar gave me freedom and new connections. That path led to an internship at Madfrenzy,
+          working on collections for Paris Fashion Week 2025, which gave me an immediate entry into
+          fashion at full scale. Today, I work at the intersection of graphic and fashion design,
+          treating design as research rather than mere surface decoration.
+        </p>
+
+        <p>
+          Right now, assembling clothing collections is the most absorbing process for me. You can take
+          any concept rooted in research, history, or a personal feeling and build it from scratch: how a
+          print sits on fabric, how a garment drapes on a model, what material it uses, even what
+          soundtrack accompanies the release. It works like a huge construction set where I still get to
+          be an architect, except the medium is clothing. Building a collection feels meditative;
+          sometimes I spend six months living inside the mood of a single world, whether melancholic or
+          intricate, just to feel it properly from the inside out.
+        </p>
+
+        <p>
+          To me, clothing cannot exist separately from strong brand identity and thoughtful visual
+          communication, so I often take on both to make sure everything lives side by side as one
+          organism. When I take on pure graphic design or identity projects, I approach them the same
+          way: digging into niche references, thinking through every detail, and building cohesive
+          systems from the ground up. I genuinely enjoy thinking through a problem and having the trust
+          to shape a project end to end.
+        </p>
+
+        <p>
+          People are central to how I work. I love collaborating with friends, local creatives, and
+          brands that feel close in spirit. Sometimes an entire collection or visual system grows out of
+          a simple conversation over coffee. The simplest ideas are often the strongest because they are
+          easy to picture and push further, especially when two people understand each other
+          instinctively without over-explaining.
+        </p>
+
+        <p>
+          Outside of projects, I love Saint Petersburg, especially Petrogradskaya and the area around
+          Chernyshevskaya, where my walks usually revolve around good food or meeting friends rather than
+          wandering aimlessly. Since getting a bike this September, moving through the city has become a
+          ritual of its own; I can ride for hours just enjoying the pace, noticing shop signs, small
+          street details, and pieces left by local artists that keep the city alive.
+        </p>
+
+        <p>
+          In my process, I try not to get thrown off by rough, unfinished stages; I push an idea all the
+          way to the end before judging it. I don't believe a designer's website has to be stripped down
+          to a sterile résumé. I want this space to feel like a living digital piece of my life that
+          someone could enter at one in the afternoon and still be exploring at six, while still keeping
+          a clear summary up front for anyone passing through quickly.
+        </p>
       </div>
-    </article>
+    </section>
 
-    <!-- 6 -->
-    <article class="work-card">
-      <a href="./frans-gloomy-basement.html" class="work-media">
-        <!-- <img src="./frans-gloomy-basement.jpg" alt="Frans x Electronica Garden, The Gloomy Basement, September 5, 2026"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./frans-gloomy-basement.html" class="work-title">Frans x Electronica Garden, The Gloomy Basement, September 5, 2026</a>
-        <p class="work-desc">Description coming soon.</p>
+    <div class="divider">* * *</div>
+
+    <section class="about-block">
+      <h2 class="section-title">Electronica Garden</h2>
+      <p>
+        With <em>Kamil Ganeev</em>, he co-founded <em>Electronica Garden</em> to bring friends and people they
+        care about under one roof, starting with parties and city trips, including nights at
+        Moscow’s <em>IF bar</em> before it closed, and now growing into meetups,
+        music sessions, and talks.
+      </p>
+
+      <div class="eg-mark">
+        <!-- Положи файл логотипа Electronica Garden в корень ветки main -->
+        <img src="./electronica-garden-logo.png" alt="Electronica Garden">
       </div>
-    </article>
+    </section>
 
-    <!-- 7 -->
-    <article class="work-card">
-      <a href="./electronica-garden-no-south-ii.html" class="work-media">
-        <!-- <img src="./electronica-garden-no-south-ii.jpg" alt="Electronica Garden x IF, No South Without Boy II, August 29, 2026"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./electronica-garden-no-south-ii.html" class="work-title">Electronica Garden x IF, No South Without Boy II, August 29, 2026</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
+    <div class="divider">* * *</div>
 
-    <!-- 8 -->
-    <article class="work-card">
-      <a href="./electronica-garden-no-south-i.html" class="work-media">
-        <!-- <img src="./electronica-garden-no-south-i.jpg" alt="Electronica Garden x IF, No South Without Boy I, April 18, 2026"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./electronica-garden-no-south-i.html" class="work-title">Electronica Garden x IF, No South Without Boy I, April 18, 2026</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
+    <section class="about-block">
+      <h2 class="section-title">Rebuilding Creativity</h2>
+      <p>
+        He also started <em>Rebuilding Creativity</em>, a space for short digital micro interviews
+        across the creative world, talking openly about balance, everyday friction,
+        and the harder behind-the-scenes stuff, gathered
+        like an archive or store of conversations
+      </p>
+    </section>
 
-    <!-- 9 -->
-    <article class="work-card">
-      <a href="./yo-fen-festival.html" class="work-media">
-        <!-- <img src="./yo-fen-festival.jpg" alt="Yo-fen Festival"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./yo-fen-festival.html" class="work-title">Yo-fen Festival</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
+    <div class="divider">* * *</div>
 
-    <!-- 10 -->
-    <article class="work-card">
-      <a href="./rebuilding-creativity.html" class="work-media">
-        <!-- <img src="./rebuilding-creativity.jpg" alt="Rebuilding Creativity"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./rebuilding-creativity.html" class="work-title">Rebuilding Creativity</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 11 -->
-    <article class="work-card">
-      <a href="./moins-de-douleur.html" class="work-media">
-        <!-- <img src="./moins-de-douleur.jpg" alt="Moins de Douleur"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./moins-de-douleur.html" class="work-title">Moins de Douleur</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 12 -->
-    <article class="work-card">
-      <a href="./sholotch-alfa-digital.html" class="work-media">
-        <!-- <img src="./sholotch-alfa-digital.jpg" alt="Sholotch x Alfa Digital, Alfa Design Meetup #3, September 20, 2024"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./sholotch-alfa-digital.html" class="work-title">Sholotch x Alfa Digital, Alfa Design Meetup #3, September 20, 2024</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 13 -->
-    <article class="work-card">
-      <a href="./wang.html" class="work-media">
-        <!-- <img src="./wang.jpg" alt="Wang."> -->
-      </a>
-      <div class="work-meta">
-        <a href="./wang.html" class="work-title">Wang.</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 14 -->
-    <article class="work-card">
-      <a href="./5-2.html" class="work-media">
-        <!-- <img src="./5-2.jpg" alt="5/2"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./5-2.html" class="work-title">5/2</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 15 -->
-    <article class="work-card">
-      <a href="./classica.html" class="work-media">
-        <!-- <img src="./classica.jpg" alt="Classica"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./classica.html" class="work-title">Classica</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 16 -->
-    <article class="work-card">
-      <a href="./osyris-boy.html" class="work-media">
-        <!-- <img src="./osyris-boy.jpg" alt="Osyris Boy"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./osyris-boy.html" class="work-title">Osyris Boy</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 17 -->
-    <article class="work-card">
-      <a href="./emanuel-drugon-jason-demaci.html" class="work-media">
-        <!-- <img src="./emanuel-drugon-jason-demaci.jpg" alt="Emanuel Drugon x Jason Demaci"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./emanuel-drugon-jason-demaci.html" class="work-title">Emanuel Drugon x Jason Demaci</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 18 -->
-    <article class="work-card">
-      <a href="./menshechem3.html" class="work-media">
-        <!-- <img src="./menshechem3.jpg" alt="Menshechem3"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./menshechem3.html" class="work-title">Menshechem3</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <!-- 19 -->
-    <article class="work-card">
-      <a href="./a-c-h.html" class="work-media">
-        <!-- <img src="./a-c-h.jpg" alt="A C******* H****"> -->
-      </a>
-      <div class="work-meta">
-        <a href="./a-c-h.html" class="work-title">A C******* H****</a>
-        <p class="work-desc">Description coming soon.</p>
-      </div>
-    </article>
-
-    <p class="empty-state" id="emptyState">No results :(</p>
+    <footer class="about-block">
+      <p class="socials-line">
+        <a href="#instagram">Instagram</a> /
+        <a href="#linkedin">Linkedin</a> /
+        <a href="#twitter">Twitter</a> /
+        <a href="https://are.na" target="_blank" rel="noopener noreferrer">Are.na</a> /
+        <a href="#spotify">Spotify</a>
+      </p>
+      <p class="contact-line">
+        Say hello: <a href="mailto:infoalexeylukiyan@gmail.com" class="underline-link">infoalexeylukiyan@gmail.com</a>
+      </p>
+    </footer>
   </main>
 
   <script>
-    // --- Filter Dropdown (Jump Menu) ---
-    const filterDropdown = document.getElementById('filterDropdown');
-    const filterTrigger = document.getElementById('filterTrigger');
-    const filterLabel = document.getElementById('filterLabel');
-    const filterOptions = Array.from(document.querySelectorAll('.filter-option'));
+    const readLongerBtn = document.getElementById('readLongerBtn');
+    const extraBio = document.getElementById('extraBio');
 
-    function closeFilterDropdown() {
-      filterDropdown.classList.remove('is-open');
-      filterTrigger.setAttribute('aria-expanded', 'false');
-    }
-
-    function resetFilterToAllWorks() {
-      closeFilterDropdown();
-      filterOptions.forEach((item, index) => item.classList.toggle('is-active', index === 0));
-      filterLabel.textContent = 'All works';
-    }
-
-    filterTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeSearchDropdown();
-      const isOpen = filterDropdown.classList.toggle('is-open');
-      filterTrigger.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    filterOptions.forEach((option) => {
-      option.addEventListener('click', (e) => {
-        e.preventDefault();
-        const href = option.dataset.href;
-        filterOptions.forEach((item) => item.classList.remove('is-active'));
-        option.classList.add('is-active');
-        filterLabel.textContent = option.textContent.trim();
-        closeFilterDropdown();
-
-        if (href) {
-          window.location.href = href;
-        }
-      });
-    });
-
-    // --- Search Box & Popover ---
-    const searchBox = document.getElementById('searchBox');
-    const searchInput = document.getElementById('searchInput');
-    const searchMirror = document.getElementById('searchMirror');
-    const searchClear = document.getElementById('searchClear');
-    const searchResults = document.getElementById('searchResults');
-    const cards = Array.from(document.querySelectorAll('.work-card'));
-    const emptyState = document.getElementById('emptyState');
-
-    // 1) Пункты из Filter
-    const filterItems = filterOptions
-      .filter((el) => el.dataset.href)
-      .map((el) => ({
-        title: el.textContent.trim(),
-        href: el.dataset.href
-      }));
-
-    // 2) Названия самих проектов из карточек на главной
-    const cardItems = cards
-      .map((card) => {
-        const titleEl = card.querySelector('.work-title');
-        if (!titleEl) return null;
-        return {
-          title: titleEl.textContent.trim(),
-          href: titleEl.getAttribute('href') || '#'
-        };
-      })
-      .filter(Boolean);
-
-    // 3) Опционально: дополнительные проекты, которых нет на главной
-    const extraProjects = [];
-
-    // Объединяем без дублей
-    const seen = new Set();
-    const catalog = [...filterItems, ...cardItems, ...extraProjects].filter((item) => {
-      const key = `${item.title.toLowerCase()}|${item.href.toLowerCase()}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-
-    function closeSearchDropdown() {
-      searchBox.classList.remove('is-open');
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function highlightMatch(title, query) {
-      const lowerTitle = title.toLowerCase();
-      const idx = lowerTitle.indexOf(query);
-      if (idx === -1) return escapeHtml(title);
-
-      const before = escapeHtml(title.slice(0, idx));
-      const match = escapeHtml(title.slice(idx, idx + query.length));
-      const after = escapeHtml(title.slice(idx + query.length));
-      return `${before}<span class="search-result-match">${match}</span>${after}`;
-    }
-
-    function renderSearchPopover(query) {
-      if (!query) {
-        searchResults.innerHTML = '';
-        closeSearchDropdown();
-        return;
-      }
-
-      const matches = catalog.filter((item) => item.title.toLowerCase().includes(query));
-
-      if (matches.length === 0) {
-        searchResults.innerHTML = '<div class="search-empty">No results :(</div>';
-      } else {
-        searchResults.innerHTML = matches
-          .map(
-            (item) =>
-              `<a href="${escapeHtml(item.href)}" class="search-result-item">${highlightMatch(item.title, query)}</a>`
-          )
-          .join('');
-      }
-
-      searchBox.classList.add('is-open');
-    }
-
-    function applySearch() {
-      const rawQuery = searchInput.value;
-      const query = rawQuery.trim().toLowerCase();
-
-      searchBox.classList.toggle('has-query', rawQuery.length > 0);
-      searchInput.classList.toggle('has-value', rawQuery.length > 0);
-      searchMirror.textContent = rawQuery;
-
-      if (query) {
-        resetFilterToAllWorks();
-      }
-
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const text = card.textContent.toLowerCase();
-        const isVisible = !query || text.includes(query);
-        card.classList.toggle('is-hidden', !isVisible);
-        if (isVisible) visibleCount += 1;
-      });
-
-      emptyState.classList.toggle('is-visible', Boolean(query) && visibleCount === 0);
-      renderSearchPopover(query);
-    }
-
-    searchInput.addEventListener('focus', () => {
-      closeFilterDropdown();
-      if (searchInput.value.trim()) {
-        renderSearchPopover(searchInput.value.trim().toLowerCase());
-      }
-    });
-
-    searchInput.addEventListener('input', applySearch);
-
-    searchClear.addEventListener('click', (e) => {
-      e.stopPropagation();
-      searchInput.value = '';
-      applySearch();
-      searchInput.focus();
-    });
-
-    searchResults.addEventListener('click', (e) => {
-      const link = e.target.closest('.search-result-item');
-      if (!link) return;
-      e.preventDefault();
-      window.location.href = link.getAttribute('href');
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!filterDropdown.contains(e.target)) closeFilterDropdown();
-      if (!searchBox.contains(e.target)) closeSearchDropdown();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeFilterDropdown();
-        closeSearchDropdown();
-        if (document.activeElement === searchInput) {
-          if (searchInput.value) {
-            searchInput.value = '';
-            applySearch();
-          } else {
-            searchInput.blur();
-          }
-        }
-      }
-    });
-
-    window.addEventListener('pageshow', () => {
-      resetFilterToAllWorks();
-      searchInput.value = '';
-      applySearch();
+    readLongerBtn.addEventListener('click', () => {
+      const isOpen = extraBio.classList.toggle('is-open');
+      readLongerBtn.setAttribute('aria-expanded', String(isOpen));
+      readLongerBtn.textContent = isOpen ? 'Read shorter' : 'Read longer?';
     });
   </script>
 
