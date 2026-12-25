@@ -24,7 +24,7 @@
       --muted-color: #8E8E8E;
       --padding: 20px;
       --font-main: 'ABC Areal', 'Helvetica Neue', Arial, sans-serif;
-      --dropdown-max-height: 132px; /* Фиксированная высота раскрытого списка со скроллом */
+      --dropdown-max-height: 132px;
     }
 
     * {
@@ -54,7 +54,9 @@
     .nav-link.is-active,
     .work-title,
     .filter-option:hover,
-    .filter-option.is-active {
+    .filter-option.is-active,
+    .search-query-underline,
+    .search-result-item:hover {
       text-decoration-line: underline;
       text-decoration-thickness: 0.055em;
       text-underline-offset: 0.055em;
@@ -98,7 +100,7 @@
       margin-right: 196px;
     }
 
-    /* --- Filter (Custom Jump Dropdown) & Search --- */
+    /* --- Filter & Search --- */
     .header-controls {
       display: flex;
       align-items: center;
@@ -197,21 +199,136 @@
       cursor: pointer;
     }
 
-    .search-input {
+    /* --- Search Box & Popover --- */
+    .search-box {
+      position: relative;
+      width: 152px;
+    }
+
+    .search-field {
       width: 152px;
       min-height: 20px;
-      background-color: transparent;
+      background-color: var(--bg-color);
       border: 0.8px solid var(--border-color);
       border-radius: 3px;
+      display: flex;
+      align-items: center;
+      padding: 3px 5px;
+      gap: 4px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
       font-family: inherit;
       font-size: 12px;
       line-height: 1.2;
       color: var(--text-color);
-      padding: 3px 5px;
-      outline: none;
+      padding: 0;
+      caret-color: var(--text-color);
     }
 
     .search-input::placeholder {
+      color: var(--muted-color);
+    }
+
+    /* Подчёркнутый оверлей поверх текста при активном вводе (как на макете) */
+    .search-input.has-value {
+      color: transparent;
+    }
+
+    .search-underline-mirror {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--text-color);
+      text-decoration-line: underline;
+      text-decoration-thickness: 0.055em;
+      text-underline-offset: 0.055em;
+      text-decoration-skip-ink: auto;
+    }
+
+    .search-box.has-query .search-underline-mirror {
+      display: block;
+    }
+
+    .search-clear {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--text-color);
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-box.has-query .search-clear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-results {
+      display: none;
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      width: 100%;
+      max-height: var(--dropdown-max-height);
+      overflow-y: auto;
+      background-color: var(--bg-color);
+      border: 0.8px solid var(--border-color);
+      border-radius: 3px;
+      padding: 3px 0;
+      z-index: 50;
+    }
+
+    .search-box.is-open .search-results {
+      display: block;
+    }
+
+    .search-result-item {
+      display: block;
+      width: 100%;
+      padding: 3px 5px;
+      font-size: 12px;
+      line-height: 1.25;
+      color: var(--muted-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .search-result-match {
+      color: var(--text-color);
+    }
+
+    .search-empty {
+      padding: 3px 5px;
+      font-size: 12px;
+      line-height: 1.25;
       color: var(--muted-color);
     }
 
@@ -379,13 +496,22 @@
 
       <div class="control-group">
         <label for="searchInput">Search</label>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search works"
-          autocomplete="off"
-        >
+        <div class="search-box" id="searchBox">
+          <div class="search-field">
+            <div class="search-input-wrap">
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search works"
+                autocomplete="off"
+              >
+              <span class="search-underline-mirror" id="searchMirror" aria-hidden="true"></span>
+            </div>
+            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+          </div>
+          <div class="search-results" id="searchResults" role="listbox"></div>
+        </div>
       </div>
     </div>
   </header>
@@ -431,73 +557,124 @@
       <a href="#project-4" class="work-media"></a>
     </article>
 
-    <p class="empty-state" id="emptyState">No works found.</p>
+    <p class="empty-state" id="emptyState">No results :(</p>
   </main>
 
   <script>
+    // --- Filter Dropdown (Jump Menu) ---
     const filterDropdown = document.getElementById('filterDropdown');
     const filterTrigger = document.getElementById('filterTrigger');
     const filterLabel = document.getElementById('filterLabel');
     const filterOptions = Array.from(document.querySelectorAll('.filter-option'));
 
-    function closeDropdown() {
+    function closeFilterDropdown() {
       filterDropdown.classList.remove('is-open');
       filterTrigger.setAttribute('aria-expanded', 'false');
     }
 
+    function resetFilterToAllWorks() {
+      closeFilterDropdown();
+      filterOptions.forEach((item, index) => item.classList.toggle('is-active', index === 0));
+      filterLabel.textContent = 'All works';
+    }
+
     filterTrigger.addEventListener('click', (e) => {
       e.stopPropagation();
+      closeSearchDropdown();
       const isOpen = filterDropdown.classList.toggle('is-open');
       filterTrigger.setAttribute('aria-expanded', String(isOpen));
     });
 
     filterOptions.forEach((option) => {
       option.addEventListener('click', (e) => {
+        e.preventDefault();
         const href = option.dataset.href;
         filterOptions.forEach((item) => item.classList.remove('is-active'));
         option.classList.add('is-active');
         filterLabel.textContent = option.textContent.trim();
-        closeDropdown();
+        closeFilterDropdown();
 
-        if (!href) {
-          e.preventDefault();
-          return;
+        if (href) {
+          window.location.href = href;
         }
-
-        e.preventDefault();
-        window.location.href = href;
       });
     });
 
-    document.addEventListener('click', (e) => {
-      if (!filterDropdown.contains(e.target)) {
-        closeDropdown();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeDropdown();
-      }
-    });
-
-    window.addEventListener('pageshow', () => {
-      closeDropdown();
-      filterOptions.forEach((item, index) => {
-        item.classList.toggle('is-active', index === 0);
-      });
-      filterLabel.textContent = 'All works';
-    });
-
-    // Живой поиск по карточкам на главной
+    // --- Search Box & Popover ---
+    const searchBox = document.getElementById('searchBox');
     const searchInput = document.getElementById('searchInput');
+    const searchMirror = document.getElementById('searchMirror');
+    const searchClear = document.getElementById('searchClear');
+    const searchResults = document.getElementById('searchResults');
     const cards = Array.from(document.querySelectorAll('.work-card'));
     const emptyState = document.getElementById('emptyState');
 
-    searchInput.addEventListener('input', () => {
-      const query = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
+    const catalog = filterOptions
+      .filter((el) => el.dataset.href)
+      .map((el) => ({
+        title: el.textContent.trim(),
+        href: el.dataset.href
+      }));
 
+    function closeSearchDropdown() {
+      searchBox.classList.remove('is-open');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightMatch(title, query) {
+      const lowerTitle = title.toLowerCase();
+      const idx = lowerTitle.indexOf(query);
+      if (idx === -1) return escapeHtml(title);
+
+      const before = escapeHtml(title.slice(0, idx));
+      const match = escapeHtml(title.slice(idx, idx + query.length));
+      const after = escapeHtml(title.slice(idx + query.length));
+      return `${before}<span class="search-result-match">${match}</span>${after}`;
+    }
+
+    function renderSearchPopover(query) {
+      if (!query) {
+        searchResults.innerHTML = '';
+        closeSearchDropdown();
+        return;
+      }
+
+      const matches = catalog.filter((item) => item.title.toLowerCase().includes(query));
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = '<div class="search-empty">No results :(</div>';
+      } else {
+        searchResults.innerHTML = matches
+          .map(
+            (item) =>
+              `<a href="${escapeHtml(item.href)}" class="search-result-item">${highlightMatch(item.title, query)}</a>`
+          )
+          .join('');
+      }
+
+      searchBox.classList.add('is-open');
+    }
+
+    function applySearch() {
+      const rawQuery = searchInput.value;
+      const query = rawQuery.trim().toLowerCase();
+
+      searchBox.classList.toggle('has-query', rawQuery.length > 0);
+      searchInput.classList.toggle('has-value', rawQuery.length > 0);
+      searchMirror.textContent = rawQuery;
+
+      if (query) {
+        resetFilterToAllWorks();
+      }
+
+      let visibleCount = 0;
       cards.forEach((card) => {
         const text = card.textContent.toLowerCase();
         const isVisible = !query || text.includes(query);
@@ -505,7 +682,57 @@
         if (isVisible) visibleCount += 1;
       });
 
-      emptyState.classList.toggle('is-visible', visibleCount === 0);
+      emptyState.classList.toggle('is-visible', Boolean(query) && visibleCount === 0);
+      renderSearchPopover(query);
+    }
+
+    searchInput.addEventListener('focus', () => {
+      closeFilterDropdown();
+      if (searchInput.value.trim()) {
+        renderSearchPopover(searchInput.value.trim().toLowerCase());
+      }
+    });
+
+    searchInput.addEventListener('input', applySearch);
+
+    searchClear.addEventListener('click', (e) => {
+      e.stopPropagation();
+      searchInput.value = '';
+      applySearch();
+      searchInput.focus();
+    });
+
+    searchResults.addEventListener('click', (e) => {
+      const link = e.target.closest('.search-result-item');
+      if (!link) return;
+      e.preventDefault();
+      window.location.href = link.getAttribute('href');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!filterDropdown.contains(e.target)) closeFilterDropdown();
+      if (!searchBox.contains(e.target)) closeSearchDropdown();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeFilterDropdown();
+        closeSearchDropdown();
+        if (document.activeElement === searchInput) {
+          if (searchInput.value) {
+            searchInput.value = '';
+            applySearch();
+          } else {
+            searchInput.blur();
+          }
+        }
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      resetFilterToAllWorks();
+      searchInput.value = '';
+      applySearch();
     });
   </script>
 
