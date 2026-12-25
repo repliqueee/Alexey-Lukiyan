@@ -55,7 +55,6 @@
     .work-title,
     .filter-option:hover,
     .filter-option.is-active,
-    .search-query-underline,
     .search-result-item:hover {
       text-decoration-line: underline;
       text-decoration-thickness: 0.055em;
@@ -242,7 +241,6 @@
       color: var(--muted-color);
     }
 
-    /* Подчёркнутый оверлей поверх текста при активном вводе (как на макете) */
     .search-input.has-value {
       color: transparent;
     }
@@ -609,12 +607,39 @@
     const cards = Array.from(document.querySelectorAll('.work-card'));
     const emptyState = document.getElementById('emptyState');
 
-    const catalog = filterOptions
+    // 1) Пункты из Filter
+    const filterItems = filterOptions
       .filter((el) => el.dataset.href)
       .map((el) => ({
         title: el.textContent.trim(),
         href: el.dataset.href
       }));
+
+    // 2) Названия самих проектов из карточек на главной
+    const cardItems = cards
+      .map((card) => {
+        const titleEl = card.querySelector('.work-title');
+        if (!titleEl) return null;
+        return {
+          title: titleEl.textContent.trim(),
+          href: titleEl.getAttribute('href') || '#'
+        };
+      })
+      .filter(Boolean);
+
+    // 3) Опционально: дополнительные проекты, которых нет на главной
+    const extraProjects = [
+      // { title: 'Название кейса', href: './slug.html' }
+    ];
+
+    // Объединяем без дублей
+    const seen = new Set();
+    const catalog = [...filterItems, ...cardItems, ...extraProjects].filter((item) => {
+      const key = `${item.title.toLowerCase()}|${item.href.toLowerCase()}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 
     function closeSearchDropdown() {
       searchBox.classList.remove('is-open');
