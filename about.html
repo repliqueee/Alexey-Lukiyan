@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ё<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -17,6 +17,7 @@
       --bg-color: #FFFFFF;
       --text-color: #000000;
       --padding: 20px;
+      --content-offset: 95px;
       --font-main: 'ABC Areal', 'Helvetica Neue', Arial, sans-serif;
     }
 
@@ -24,6 +25,10 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html {
+      overflow-y: scroll;
     }
 
     body {
@@ -42,23 +47,31 @@
       text-decoration: none;
     }
 
-    .underline-link {
+    .underline-link,
+    .nav-link.is-active {
       text-decoration-line: underline;
       text-decoration-thickness: 0.055em;
       text-underline-offset: 0.055em;
       text-decoration-skip-ink: auto;
     }
 
-    /* --- Header --- */
+    /* --- Header (идентичен index.html) --- */
     .header-top {
       display: flex;
       align-items: center;
+      height: 28px;
       margin-bottom: 44px;
       flex-wrap: wrap;
     }
 
+    .nav-link {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .nav-index {
-      margin-right: 45px;
+      width: 75px;
+      margin-right: 20px;
     }
 
     .brand-btn {
@@ -86,9 +99,10 @@
       margin-right: 196px;
     }
 
-    /* --- Content --- */
+    /* --- Content (95px от левого края) --- */
     .about-page {
-      max-width: 560px;
+      padding-left: var(--content-offset);
+      max-width: calc(var(--content-offset) + 560px);
     }
 
     .about-heading {
@@ -144,12 +158,14 @@
     .eg-mark {
       margin-top: 18px;
       margin-bottom: 28px;
-      width: 112px;
+      width: 102px;
+      height: 28px;
     }
 
     .eg-mark img {
-      width: 100%;
-      height: auto;
+      width: 102px;
+      height: 28px;
+      object-fit: contain;
       display: block;
     }
 
@@ -171,6 +187,7 @@
 
     @media (max-width: 720px) {
       .header-top {
+        height: auto;
         gap: 12px 20px;
         margin-bottom: 32px;
       }
@@ -179,7 +196,13 @@
       .brand-btn,
       .nav-writings,
       .nav-tools {
+        width: auto;
         margin-right: 0;
+      }
+
+      .about-page {
+        padding-left: 0;
+        max-width: 560px;
       }
     }
   </style>
@@ -346,4 +369,3 @@
 
 </body>
 </html>
-
