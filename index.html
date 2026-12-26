@@ -20,7 +20,6 @@
       --text-color: #000000;
       --muted-color: #8E8E8E;
       --padding: 20px;
-      --content-offset: 95px;
       --font-main: 'ABC Areal', 'Helvetica Neue', Arial, sans-serif;
       --dropdown-max-height: 132px;
     }
@@ -63,7 +62,7 @@
       text-decoration-skip-ink: auto;
     }
 
-    /* --- Header (идентичен about.html) --- */
+    /* --- Header --- */
     .header-top {
       display: flex;
       align-items: center;
@@ -107,11 +106,10 @@
       margin-right: 196px;
     }
 
-    /* --- Controls (95px от левого края) --- */
+    /* --- Controls --- */
     .header-controls {
       display: flex;
       align-items: center;
-      padding-left: var(--content-offset);
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
@@ -337,12 +335,11 @@
       color: var(--muted-color);
     }
 
-    /* --- Grid (95px от левого края) --- */
+    /* --- Grid --- */
     .works-grid {
       display: grid;
       grid-template-columns: repeat(2, 559px);
       gap: 20px;
-      padding-left: var(--content-offset);
     }
 
     .work-card {
@@ -400,7 +397,7 @@
       display: block;
     }
 
-    @media (max-width: 1280px) {
+    @media (max-width: 1180px) {
       .works-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -434,11 +431,6 @@
       .nav-tools {
         width: auto;
         margin-right: 0;
-      }
-
-      .header-controls,
-      .works-grid {
-        padding-left: 0;
       }
 
       .works-grid {
