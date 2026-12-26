@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alexey Lukiyan</title>
   <style>
-    /* Раскомментируй, когда закинешь ABCAreal-Regular.woff2 в корень ветки main */
-    /*
     @font-face {
       font-family: 'ABC Areal';
       src: url('./ABCAreal-Regular.woff2') format('woff2');
@@ -14,7 +12,6 @@
       font-style: normal;
       font-display: swap;
     }
-    */
 
     :root {
       --bg-color: #FFFFFF;
@@ -49,7 +46,6 @@
       text-decoration: none;
     }
 
-    /* Толщина 5.5%, отступ 5.5%, skip-ink on */
     .underline-style,
     .nav-link.is-active,
     .work-title,
@@ -99,7 +95,7 @@
       margin-right: 196px;
     }
 
-    /* --- Filter & Search --- */
+    /* --- Controls --- */
     .header-controls {
       display: flex;
       align-items: center;
@@ -117,6 +113,7 @@
       margin-right: 40px;
     }
 
+    /* --- Filter Dropdown --- */
     .filter-dropdown {
       position: relative;
       width: 152px;
@@ -188,17 +185,15 @@
       display: block;
       width: 100%;
       padding: 3px 5px;
-      font-family: inherit;
       font-size: 12px;
       line-height: 1.2;
-      color: var(--text-color);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
     }
 
-    /* --- Search Box & Popover --- */
+    /* --- Search --- */
     .search-box {
       position: relative;
       width: 152px;
@@ -257,7 +252,6 @@
       text-overflow: ellipsis;
       font-size: 12px;
       line-height: 1.2;
-      color: var(--text-color);
       text-decoration-line: underline;
       text-decoration-thickness: 0.055em;
       text-underline-offset: 0.055em;
@@ -380,7 +374,6 @@
     .work-desc {
       font-size: 12px;
       line-height: 1.35;
-      color: var(--text-color);
       max-width: 559px;
     }
 
@@ -444,8 +437,8 @@
     <nav class="header-top">
       <a href="./index.html" class="nav-link nav-index is-active">Index</a>
 
-      <a href="./about.html" class="brand-btn" aria-label="Alexey Lukiyan">
-        <img src="./logo.svg" alt="Alexey Lukiyan">
+      <a href="./about.html" class="brand-btn" id="brandBtn" aria-label="Alexey Lukiyan">
+        <img src="./logo.svg" alt="Alexey Lukiyan" id="brandLogo">
       </a>
 
       <a href="./writings.html" class="nav-link nav-writings">Writings</a>
@@ -514,29 +507,22 @@
   </header>
 
   <main class="works-grid" id="worksGrid">
-    <!-- 1 -->
     <article class="work-card">
-      <a href="./silence-extreme.html" class="work-media">
-        <!-- <img src="./silence-extreme.jpg" alt="Silence Extreme"> -->
-      </a>
+      <a href="./silence-extreme.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./silence-extreme.html" class="work-title">Silence Extreme</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 2 -->
     <article class="work-card">
-      <a href="./frans-new-year.html" class="work-media">
-        <!-- <img src="./frans-new-year.jpg" alt="Frans x Electronica Garden, New Year, December 26, 2026"> -->
-      </a>
+      <a href="./frans-new-year.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./frans-new-year.html" class="work-title">Frans x Electronica Garden, New Year, December 26, 2026</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 3 -->
     <article class="work-card">
       <a href="./frans-daily.html" class="work-media">
         <img src="./frans-daily.jpg" alt="Frans x Electronica Garden, Daily, December 12, 2026">
@@ -547,176 +533,128 @@
       </div>
     </article>
 
-    <!-- 4 -->
     <article class="work-card">
-      <a href="./frans-basement-horrors.html" class="work-media">
-        <!-- <img src="./frans-basement-horrors.jpg" alt="Frans x Electronica Garden, Basement Horrors, October 31, 2026"> -->
-      </a>
+      <a href="./frans-basement-horrors.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./frans-basement-horrors.html" class="work-title">Frans x Electronica Garden, Basement Horrors, October 31, 2026</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 5 -->
     <article class="work-card">
-      <a href="./frans-kinoklub-caprise.html" class="work-media">
-        <!-- <img src="./frans-kinoklub-caprise.jpg" alt="Frans x Kinoklub, Caprise, October 10, 2026"> -->
-      </a>
+      <a href="./frans-kinoklub-caprise.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./frans-kinoklub-caprise.html" class="work-title">Frans x Kinoklub, Caprise, October 10, 2026</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 6 -->
     <article class="work-card">
-      <a href="./frans-gloomy-basement.html" class="work-media">
-        <!-- <img src="./frans-gloomy-basement.jpg" alt="Frans x Electronica Garden, The Gloomy Basement, September 5, 2026"> -->
-      </a>
+      <a href="./frans-gloomy-basement.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./frans-gloomy-basement.html" class="work-title">Frans x Electronica Garden, The Gloomy Basement, September 5, 2026</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 7 -->
     <article class="work-card">
-      <a href="./electronica-garden-no-south-ii.html" class="work-media">
-        <!-- <img src="./electronica-garden-no-south-ii.jpg" alt="Electronica Garden x IF, No South Without Boy II, August 29, 2026"> -->
-      </a>
+      <a href="./electronica-garden-no-south-ii.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./electronica-garden-no-south-ii.html" class="work-title">Electronica Garden x IF, No South Without Boy II, August 29, 2026</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 8 -->
     <article class="work-card">
-      <a href="./electronica-garden-no-south-i.html" class="work-media">
-        <!-- <img src="./electronica-garden-no-south-i.jpg" alt="Electronica Garden x IF, No South Without Boy I, April 18, 2026"> -->
-      </a>
+      <a href="./electronica-garden-no-south-i.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./electronica-garden-no-south-i.html" class="work-title">Electronica Garden x IF, No South Without Boy I, April 18, 2026</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 9 -->
     <article class="work-card">
-      <a href="./yo-fen-festival.html" class="work-media">
-        <!-- <img src="./yo-fen-festival.jpg" alt="Yo-fen Festival"> -->
-      </a>
+      <a href="./yo-fen-festival.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./yo-fen-festival.html" class="work-title">Yo-fen Festival</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 10 -->
     <article class="work-card">
-      <a href="./rebuilding-creativity.html" class="work-media">
-        <!-- <img src="./rebuilding-creativity.jpg" alt="Rebuilding Creativity"> -->
-      </a>
+      <a href="./rebuilding-creativity.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./rebuilding-creativity.html" class="work-title">Rebuilding Creativity</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 11 -->
     <article class="work-card">
-      <a href="./moins-de-douleur.html" class="work-media">
-        <!-- <img src="./moins-de-douleur.jpg" alt="Moins de Douleur"> -->
-      </a>
+      <a href="./moins-de-douleur.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./moins-de-douleur.html" class="work-title">Moins de Douleur</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 12 -->
     <article class="work-card">
-      <a href="./sholotch-alfa-digital.html" class="work-media">
-        <!-- <img src="./sholotch-alfa-digital.jpg" alt="Sholotch x Alfa Digital, Alfa Design Meetup #3, September 20, 2024"> -->
-      </a>
+      <a href="./sholotch-alfa-digital.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./sholotch-alfa-digital.html" class="work-title">Sholotch x Alfa Digital, Alfa Design Meetup #3, September 20, 2024</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 13 -->
     <article class="work-card">
-      <a href="./wang.html" class="work-media">
-        <!-- <img src="./wang.jpg" alt="Wang."> -->
-      </a>
+      <a href="./wang.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./wang.html" class="work-title">Wang.</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 14 -->
     <article class="work-card">
-      <a href="./5-2.html" class="work-media">
-        <!-- <img src="./5-2.jpg" alt="5/2"> -->
-      </a>
+      <a href="./5-2.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./5-2.html" class="work-title">5/2</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 15 -->
     <article class="work-card">
-      <a href="./classica.html" class="work-media">
-        <!-- <img src="./classica.jpg" alt="Classica"> -->
-      </a>
+      <a href="./classica.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./classica.html" class="work-title">Classica</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 16 -->
     <article class="work-card">
-      <a href="./osyris-boy.html" class="work-media">
-        <!-- <img src="./osyris-boy.jpg" alt="Osyris Boy"> -->
-      </a>
+      <a href="./osyris-boy.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./osyris-boy.html" class="work-title">Osyris Boy</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 17 -->
     <article class="work-card">
-      <a href="./emanuel-drugon-jason-demaci.html" class="work-media">
-        <!-- <img src="./emanuel-drugon-jason-demaci.jpg" alt="Emanuel Drugon x Jason Demaci"> -->
-      </a>
+      <a href="./emanuel-drugon-jason-demaci.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./emanuel-drugon-jason-demaci.html" class="work-title">Emanuel Drugon x Jason Demaci</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 18 -->
     <article class="work-card">
-      <a href="./menshechem3.html" class="work-media">
-        <!-- <img src="./menshechem3.jpg" alt="Menshechem3"> -->
-      </a>
+      <a href="./menshechem3.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./menshechem3.html" class="work-title">Menshechem3</a>
         <p class="work-desc">Description coming soon.</p>
       </div>
     </article>
 
-    <!-- 19 -->
     <article class="work-card">
-      <a href="./a-c-h.html" class="work-media">
-        <!-- <img src="./a-c-h.jpg" alt="A C******* H****"> -->
-      </a>
+      <a href="./a-c-h.html" class="work-media"></a>
       <div class="work-meta">
         <a href="./a-c-h.html" class="work-title">A C******* H****</a>
         <p class="work-desc">Description coming soon.</p>
@@ -727,7 +665,19 @@
   </main>
 
   <script>
-    // --- Filter Dropdown (Jump Menu) ---
+    // Hover на логотипе -> жёлтый активный вариант
+    const brandBtn = document.getElementById('brandBtn');
+    const brandLogo = document.getElementById('brandLogo');
+
+    brandBtn.addEventListener('mouseenter', () => {
+      brandLogo.src = './logoactive.svg';
+    });
+
+    brandBtn.addEventListener('mouseleave', () => {
+      brandLogo.src = './logo.svg';
+    });
+
+    // Filter dropdown
     const filterDropdown = document.getElementById('filterDropdown');
     const filterTrigger = document.getElementById('filterTrigger');
     const filterLabel = document.getElementById('filterLabel');
@@ -766,7 +716,7 @@
       });
     });
 
-    // --- Search Box & Popover ---
+    // Search popover + grid filtering
     const searchBox = document.getElementById('searchBox');
     const searchInput = document.getElementById('searchInput');
     const searchMirror = document.getElementById('searchMirror');
@@ -775,32 +725,20 @@
     const cards = Array.from(document.querySelectorAll('.work-card'));
     const emptyState = document.getElementById('emptyState');
 
-    // 1) Пункты из Filter
     const filterItems = filterOptions
       .filter((el) => el.dataset.href)
-      .map((el) => ({
-        title: el.textContent.trim(),
-        href: el.dataset.href
-      }));
+      .map((el) => ({ title: el.textContent.trim(), href: el.dataset.href }));
 
-    // 2) Названия самих проектов из карточек на главной
     const cardItems = cards
       .map((card) => {
         const titleEl = card.querySelector('.work-title');
         if (!titleEl) return null;
-        return {
-          title: titleEl.textContent.trim(),
-          href: titleEl.getAttribute('href') || '#'
-        };
+        return { title: titleEl.textContent.trim(), href: titleEl.getAttribute('href') || '#' };
       })
       .filter(Boolean);
 
-    // 3) Опционально: дополнительные проекты, которых нет на главной
-    const extraProjects = [];
-
-    // Объединяем без дублей
     const seen = new Set();
-    const catalog = [...filterItems, ...cardItems, ...extraProjects].filter((item) => {
+    const catalog = [...filterItems, ...cardItems].filter((item) => {
       const key = `${item.title.toLowerCase()}|${item.href.toLowerCase()}`;
       if (seen.has(key)) return false;
       seen.add(key);
@@ -824,10 +762,7 @@
       const idx = lowerTitle.indexOf(query);
       if (idx === -1) return escapeHtml(title);
 
-      const before = escapeHtml(title.slice(0, idx));
-      const match = escapeHtml(title.slice(idx, idx + query.length));
-      const after = escapeHtml(title.slice(idx + query.length));
-      return `${before}<span class="search-result-match">${match}</span>${after}`;
+      return `${escapeHtml(title.slice(0, idx))}<span class="search-result-match">${escapeHtml(title.slice(idx, idx + query.length))}</span>${escapeHtml(title.slice(idx + query.length))}`;
     }
 
     function renderSearchPopover(query) {
@@ -839,16 +774,11 @@
 
       const matches = catalog.filter((item) => item.title.toLowerCase().includes(query));
 
-      if (matches.length === 0) {
-        searchResults.innerHTML = '<div class="search-empty">No results :(</div>';
-      } else {
-        searchResults.innerHTML = matches
-          .map(
-            (item) =>
-              `<a href="${escapeHtml(item.href)}" class="search-result-item">${highlightMatch(item.title, query)}</a>`
-          )
-          .join('');
-      }
+      searchResults.innerHTML = matches.length === 0
+        ? '<div class="search-empty">No results :(</div>'
+        : matches
+            .map((item) => `<a href="${escapeHtml(item.href)}" class="search-result-item">${highlightMatch(item.title, query)}</a>`)
+            .join('');
 
       searchBox.classList.add('is-open');
     }
@@ -867,8 +797,7 @@
 
       let visibleCount = 0;
       cards.forEach((card) => {
-        const text = card.textContent.toLowerCase();
-        const isVisible = !query || text.includes(query);
+        const isVisible = !query || card.textContent.toLowerCase().includes(query);
         card.classList.toggle('is-hidden', !isVisible);
         if (isVisible) visibleCount += 1;
       });
@@ -921,6 +850,7 @@
     });
 
     window.addEventListener('pageshow', () => {
+      brandLogo.src = './logo.svg';
       resetFilterToAllWorks();
       searchInput.value = '';
       applySearch();
