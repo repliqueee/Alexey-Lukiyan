@@ -20,6 +20,7 @@
       --text-color: #000000;
       --muted-color: #8E8E8E;
       --padding: 20px;
+      --content-offset: 95px;
       --font-main: 'ABC Areal', 'Helvetica Neue', Arial, sans-serif;
       --dropdown-max-height: 132px;
     }
@@ -28,6 +29,10 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html {
+      overflow-y: scroll;
     }
 
     body {
@@ -58,16 +63,23 @@
       text-decoration-skip-ink: auto;
     }
 
-    /* --- Header --- */
+    /* --- Header (идентичен about.html) --- */
     .header-top {
       display: flex;
       align-items: center;
+      height: 28px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
+    .nav-link {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .nav-index {
-      margin-right: 45px;
+      width: 75px;
+      margin-right: 20px;
     }
 
     .brand-btn {
@@ -95,10 +107,11 @@
       margin-right: 196px;
     }
 
-    /* --- Controls --- */
+    /* --- Controls (95px от левого края) --- */
     .header-controls {
       display: flex;
       align-items: center;
+      padding-left: var(--content-offset);
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
@@ -324,11 +337,12 @@
       color: var(--muted-color);
     }
 
-    /* --- Grid --- */
+    /* --- Grid (95px от левого края) --- */
     .works-grid {
       display: grid;
       grid-template-columns: repeat(2, 559px);
       gap: 20px;
+      padding-left: var(--content-offset);
     }
 
     .work-card {
@@ -386,7 +400,7 @@
       display: block;
     }
 
-    @media (max-width: 1180px) {
+    @media (max-width: 1280px) {
       .works-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -409,11 +423,8 @@
     }
 
     @media (max-width: 720px) {
-      .works-grid {
-        grid-template-columns: 1fr;
-      }
-
       .header-top {
+        height: auto;
         gap: 12px 20px;
       }
 
@@ -421,7 +432,17 @@
       .brand-btn,
       .nav-writings,
       .nav-tools {
+        width: auto;
         margin-right: 0;
+      }
+
+      .header-controls,
+      .works-grid {
+        padding-left: 0;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
       }
 
       .control-group--filter {
@@ -665,7 +686,6 @@
   </main>
 
   <script>
-    // Hover на логотипе -> жёлтый активный вариант
     const brandBtn = document.getElementById('brandBtn');
     const brandLogo = document.getElementById('brandLogo');
 
@@ -677,7 +697,6 @@
       brandLogo.src = './logo.svg';
     });
 
-    // Filter dropdown
     const filterDropdown = document.getElementById('filterDropdown');
     const filterTrigger = document.getElementById('filterTrigger');
     const filterLabel = document.getElementById('filterLabel');
@@ -716,7 +735,6 @@
       });
     });
 
-    // Search popover + grid filtering
     const searchBox = document.getElementById('searchBox');
     const searchInput = document.getElementById('searchInput');
     const searchMirror = document.getElementById('searchMirror');
